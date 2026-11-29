@@ -1,4 +1,4 @@
-#import "/i18n-scope.typ": babel
+#import "/i18n-scope.typ": babel, note
 #import "/components/index.typ": docs-category, scope
 
 #let math-definitions = dictionary(math)
@@ -9,13 +9,13 @@
 #show: docs-category.with(
   title: babel(
     en: "Math",
-    zh-status: "need proofread",
+    zh-status: "proofread",
     zh: "数学",
   ),
   description: babel(
     en: "Documentation for math mode and the `math` module, which together enable high-quality math typesetting.",
-    zh-status: "need proofread",
-    zh: "Typst中与数学有关联的函数族的文档",
+    zh-status: "proofread",
+    zh: "数学模式与`math`模块的文档，二者共同实现高质量数学排版。",
   ),
   category: "math",
   scope: scope(std, "math"),
@@ -24,7 +24,7 @@
       name: "variants",
       title: babel(
         en: "Variants",
-        zh-status: "need proofread",
+        zh-status: "proofread",
         zh: "变体",
       ),
       definitions: math-items("serif", "sans", "frak", "mono", "bb", "cal", "scr"),
@@ -35,11 +35,11 @@
 
           These functions are distinct from the @text function because math fonts contain multiple variants of each letter.
         ],
-        zh-status: "need proofread",
+        zh-status: "proofread",
         zh: [
-          公式中的备用字体。
+          在公式中切换一个字体的各种变体。
 
-          这些函数与@text\函数不同，因为数学字体包含每个字母的多个变体。
+          这些函数与@text\函数不同，因为一个数学字体会给每个字母提供多种变体。
         ],
       ),
     ),
@@ -47,7 +47,7 @@
       name: "styles",
       title: babel(
         en: "Styles",
-        zh-status: "need proofread",
+        zh-status: "proofread",
         zh: "样式",
       ),
       definitions: math-items("upright", "italic", "bold"),
@@ -58,11 +58,16 @@
 
           These functions are distinct from the @text function because math fonts contain multiple variants of each letter.
         ],
-        zh-status: "need proofread",
+        // https://github.com/typst/typst/pull/9150 changed _multiple variants_ to _multiple styles_.
+        // This PR has not been merged as of 2026-12-07, so en and zh are slightly inconsistent.
+        zh-status: "proofread",
         zh: [
-          公式中的备用字形。
+          // variants 和 styles 两页的函数都是切换 Unicode 码位，而 Typst 0.15.0 的更新日志还把 variants 页的`cal`称作 letterform。
+          // 因此这里的 letterform 就变通翻译了。
+          // 另可参考 justfont 口袋书：https://learn.justfont.com/pocketbook/basic-terminology/letterform
+          在公式中切换一个字体的各种粗细与正斜样式。
 
-          这些函数与@text\函数不同，因为数学字体包含每个字母的多个变体。
+          这些函数与@text\函数不同，因为一个数学字体会给每个字母提供多种样式。
         ],
       ),
     ),
@@ -70,8 +75,8 @@
       name: "sizes",
       title: babel(
         en: "Sizes",
-        zh-status: "need proofread",
-        zh: "大小",
+        zh-status: "proofread",
+        zh: "字号",
       ),
       definitions: math-items("display", "inline", "script", "sscript"),
       description: "Documentation for functions which allow switching to alternative math text sizes.",
@@ -81,11 +86,11 @@
 
           These functions allow manual configuration of the size of equation elements to make them look as in a display/inline equation or as if used in a root or sub/superscripts.
         ],
-        zh-status: "need proofread",
+        zh-status: "proofread",
         zh: [
-          强制公式中表达式的大小样式。
+          在公式中指定一段表达式的字号样式。
 
-          这些函数允许手动配置方程元素的大小，使其看起来像在显示/行内方程中使用或像在根或上/下标中使用一样。
+          用这些函数能手动控制公式元素的字号，例如强制按照独行公式或行内公式排版，或者强制采用给根指数与上下标设计的字形。
         ],
       ),
     ),
@@ -93,8 +98,8 @@
       name: "underover",
       title: babel(
         en: "Under/Over",
-        zh-status: "need proofread",
-        zh: "下方/上方",
+        zh-status: "proofread",
+        zh: "上下括注under/over",
       ),
       definitions: math-items(
         "underline",
@@ -117,11 +122,14 @@
 
           These functions are intended specifically for adding delimiters. If you want to place two arbitrary parts of an equation over or under one another, without delimiters, use the @math.attach[`attach`] function instead.
         ],
-        zh-status: "need update",
+        zh-status: "proofread",
         zh: [
-          方程的部分上方或下方的定界符。
+          // lshort中文版译作「括号」，而这里特别译作「括注」。LaTeX的`\underbrace`就只是括号，用角标才能加注；而Typst的`underbrace()`是连括带注。
+          标在公式中一段内容上方或下方的括号或横线。
 
-          大括号和方括号还允许在它们自己的下方或上方添加可选的注释。
+          对于括号，还能在括号外加上可选的附注。
+
+          注意这些函数都是连括带注。如果只想上下叠放公式中的两段内容，而不想括起来，那么请换用@math.attach[`attach`]函数。
         ],
       ),
     ),
@@ -129,8 +137,8 @@
       name: "roots",
       title: babel(
         en: "Roots",
-        zh-status: "need proofread",
-        zh: "根",
+        zh-status: "proofread",
+        zh: "根式",
       ),
       definitions: math-items("root", "sqrt"),
       description: "Documentation for functions that typeset mathematical roots.",
@@ -139,9 +147,9 @@
           en: [
             Square and non-square roots.
           ],
-          zh-status: "need proofread",
+          zh-status: "proofread",
           zh: [
-            平方根和非平方根。
+            平方根及任意次方根。
           ],
         )
 
@@ -156,8 +164,8 @@
       name: "attach",
       title: babel(
         en: "Attach",
-        zh-status: "need proofread",
-        zh: "附加",
+        zh-status: "proofread",
+        zh: "角标attach",
       ),
       definitions: math-items("attach", "scripts", "limits"),
       description: "Documentation for functions that allows to precisely attach sub-, superscripts, and limits to parts of an equation.",
@@ -170,11 +178,13 @@
 
             If you want the base to stretch to fit long top and bottom attachments (for example, an arrow with text above it), use the @math.stretch[`stretch`] function.
           ],
-          zh-status: "need update",
+          zh-status: "proofread",
           zh: [
-            下标、上标和限制。
+            上下标与极限。
 
-            附件可以显示为上/下标或限制。Typst会根据基数自动决定哪个更适合，但您还可以使用`scripts`和`limits`函数手动控制。
+            角标有两种形式，既可像常见上下标（sub/superscript）那样写在基干内容的右上方或右下方，又可像极限式（$lim$）的极限过程那样写在基干内容的正下方或正上方。Typst会根据基干内容自动选择更合适的形式，但您也可用`scripts`和`limits`函数手动控制。
+
+            如需让基干内容随着正上方与正下方的角标自然拉长（例如箭头上方标一串字），请结合使用@math.stretch[`stretch`]函数。
           ],
         )
 
@@ -188,9 +198,13 @@
           en: [
             This function also has dedicated syntax for attachments after the base: Use the underscore (`_`) to indicate a subscript i.e. bottom attachment and the hat (`^`) to indicate a superscript i.e. top attachment.
           ],
-          zh-status: "need proofread",
+          zh-status: "proofread",
           zh: [
-            此函数还具有用于在基数之后附加的专用语法：使用下划线（`_`）表示下标，即底部附件，使用脱帽（`^`）表示上标，即顶部附件。
+            对于写在基干内容后的角标，此函数还有专用语法：脱字符（`^`）表示上标，即后文的`t`参数；下划线（`_`）表示下标，即后文的`b`参数。
+
+            #note[
+              【译注】头戴小尖帽，脚穿平底鞋。
+            ]
           ],
         )
       ],
@@ -199,8 +213,8 @@
       name: "lr",
       title: babel(
         en: "Left/Right",
-        zh-status: "need proofread",
-        zh: "左/右",
+        zh-status: "proofread",
+        zh: "左右成对lr",
       ),
       definitions: math-items("lr", "mid", "abs", "norm", "floor", "ceil", "round"),
       description: "Documentation for functions that enable typesetting of matched, potentially scaled, delimiters.",
@@ -213,11 +227,13 @@
 
             To prevent a delimiter from being matched by Typst, and thus auto-scaled, escape it with a backslash. To instead disable auto-scaling completely, use `{set math.lr(size: 1em)}`.
           ],
-          zh-status: "need proofread",
+          zh-status: "proofread",
           zh: [
-            定界符匹配。
+            匹配左右括号。
 
-            `lr`函数允许您匹配两个定界符并按其包含的内容缩放它们。虽然在语法上匹配的定界符也会自动进行，但`lr`允许您匹配两个任意的定界符并精确控制它们的大小。除了`lr`函数外，Typst还提供了一些创建绝对值、上取整和下取整值以及范数的定界符配对的其他函数。
+            用`lr`函数匹配两个括号后，括号会随括住的内容自然缩放。语法上成对的括号自动就有这种效果，不过用`lr`函数能把任意两个一般的定界符匹配起来，还能精确控制尺寸。除了`lr`函数，Typst还给几种固定的成对用法提供了专门函数，包括绝对值abs、向上取整ceil、向下取整floor、范数norm等。
+
+            如需避免某个括号被Typst匹配而自动缩放，可用反斜杠将其转义。如需全篇禁用自动缩放，请设置 `{set math.lr(size: 1em)}`。
           ],
         )
 

@@ -289,13 +289,13 @@
 #docs-category(
   title: babel(
     en: "Symbols",
-    zh-status: "need proofread",
+    zh-status: "proofread",
     zh: "符号",
   ),
   description: babel(
     en: "Predefined symbols in Typst.",
-    zh-status: "need update",
-    zh: "Typst中与符号有关联的函数族的文档",
+    zh-status: "proofread",
+    zh: "Typst内置的符号。",
   ),
   category: "symbols",
 )[
@@ -342,12 +342,16 @@
 #symbols-section(
   title: babel(
     en: "General Symbols",
-    zh-status: "need proofread",
-    zh: "通用符号",
+    zh-status: "proofread",
+    zh: "一般符号sym",
   ),
   route: "/reference/symbols/sym",
   def-target: <sym>,
-  description: "Documentation for the `sym` module, which gives names to symbols.",
+  description: babel(
+    en: "Documentation for the `sym` module, which gives names to symbols.",
+    zh-status: "proofread",
+    zh: "关于`sym`模块的文档，该模块定义各种一般符号的名称。",
+  ),
   mod: sym,
   babel(
     en: [
@@ -357,13 +361,13 @@
 
       The `d` in an integral's `dx` can be written as `[$dif x$]`. Outside math formulas, `dif` can be accessed as `math.dif`.
     ],
-    zh-status: "need proofread",
+    zh-status: "proofread",
     zh: [
-      命名的通用符号。
+      定义了名称的一般符号。
 
-      例如，`#sym.arrow`生成 → 符号。在@math[公式]中，这些符号可以在没有`#sym.`前缀的情况下使用。
+      例如`[#sym.arrow]`表示 → 符号。在@math[数学公式]中，使用这些符号不用加`#sym.`前缀。
 
-      积分中的`dx`中的`d`可以写为`[$dif x$]`。在数学公式之外，`dif`可以作为`math.dif`访问。
+      积分中`dx`的`d`可以写为 `[$dif x$]`。在数学公式外，`dif`可以通过`math.dif`调用。
     ],
   ),
 )
@@ -371,12 +375,16 @@
 #symbols-section(
   title: babel(
     en: "Emoji",
-    zh-status: "need proofread",
-    zh: "表情符号",
+    zh-status: "proofread",
+    zh: "表情符号emoji",
   ),
   route: "/reference/symbols/emoji",
   def-target: <emoji>,
-  description: "Documentation for the `emoji` module, which gives names to emoji.",
+  description: babel(
+    en: "Documentation for the `emoji` module, which gives names to emoji.",
+    zh-status: "proofread",
+    zh: "关于`emoji`模块的文档，该模块定义各种表情符号的名称。",
+  ),
   mod: emoji,
   emoji: true,
   babel(
@@ -385,11 +393,11 @@
 
       For example, `[#emoji.face]` produces the 😀 emoji. If you frequently use certain emojis, you can also import them from the `emoji` module (`[#import emoji: face]`) to use them without the `emoji.` prefix.
     ],
-    zh-status: "need proofread",
+    zh-status: "proofread",
     zh: [
-      命名的表情符号。
+      定义了名称的表情符号emoji。
 
-      例如，`#emoji.face`生成😀表情符号。如果经常使用某些表情符号，还可以从`emoji`模块导入它们（`[#import emoji:face]`）以在没有`#emoji.`前缀的情况下使用它们。
+      例如`[#emoji.face]`表示 😀 这个表情。如果某些表情很常用，可以先从`emoji`模块导入（`[#import emoji: face]`）再使用，这样就不用每次前缀`emoji.`了。
     ],
   ),
 )

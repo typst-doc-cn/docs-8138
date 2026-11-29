@@ -30,6 +30,10 @@
       en: [
         The base to which things are attached.
       ],
+      zh-status: "proofread",
+      zh: [
+        要标角标的基干内容。
+      ],
     ),
   ),
   "AttachElem::t": (

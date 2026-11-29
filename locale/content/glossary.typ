@@ -232,6 +232,10 @@
   [花括号],
   `{{ }}`,
 
+  [delimiter],
+  [定界符],
+  [尽量采用「括号」「分隔符」等变通说法#footnote[「#link("https://www.termonline.cn/search?searchText=定界符")[定界符]」虽是规范术语，但对一般人很陌生，应尽量避免。在Typst文档中，delimiter要么是各种括号的统称（英文不同括号有不同叫法，不像中文都是「□括号」），要么表示分隔符，所以一般不需要用「定界符」这个词。另外注意定界符delimiter与分隔符separator的意思略有差别。#link("https://www.merriam-webster.com/dictionary/delimit")[delimit]表示确定一个东西的界限（limit），而#link("https://www.merriam-webster.com/dictionary/separate")[separate]表示把两个东西分隔开。]],
+
   [slash],
   [斜线],
   `/`,

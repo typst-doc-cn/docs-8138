@@ -4,13 +4,13 @@
 #show: docs-category.with(
   title: babel(
     en: "Foundations",
-    zh-status: "need proofread",
+    zh-status: "proofread",
     zh: "基础",
   ),
   description: babel(
     en: "Documentation for foundational definitions that make up the bedrock of Typst.",
-    zh-status: "need proofread",
-    zh: "Typst中与基础有关联的函数族的文档",
+    zh-status: "proofread",
+    zh: "基础定义的文档，这些定义是Typst的基石。",
   ),
   category: "foundations",
   scope-additions: (
@@ -23,8 +23,8 @@
       def-target: calc,
       title: babel(
         en: "Calculation",
-        zh-status: "need proofread",
-        zh: "计算",
+        zh-status: "proofread",
+        zh: "计算calc",
       ),
       scope: scope(std, "calc"),
       definitions: dictionary(calc),
@@ -35,9 +35,9 @@
 
           These definitions are part of the `calc` module and not imported by default.
         ],
-        zh-status: "need proofread",
+        zh-status: "proofread",
         zh: [
-          用于计算和处理数字值的模块。
+          计算和处理各种数值的模块。
 
           这些定义是`calc`模块的一部分，不会默认导入。
         ],
@@ -84,7 +84,7 @@
     (
       name: "sys",
       def-target: sys,
-      title: babel(en: "System", zh-status: "need proofread", zh: "系统"),
+      title: babel(en: "System", zh-status: "proofread", zh: "系统sys"),
       scope: scope(std, "sys"),
       definitions: dictionary(sys),
       description: "Documentation for the `sys` module for system interactions.",
@@ -92,9 +92,9 @@
         en: [
           Module for system interactions.
         ],
-        zh-status: "need proofread",
+        zh-status: "proofread",
         zh: [
-          用于系统交互的模块。
+          系统交互模块。
         ],
       ),
     ),
@@ -107,9 +107,10 @@
 
     Here, you'll find documentation for basic data types like @int[integers] and @str[strings] as well as details about core computational functions.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
     基础类型和函数。
-    在这里，您将找到有关基本数据类型（如@int[整数]和@str[字符串]）以及核心计算功能的详细信息。
+
+    这里会介绍@int[整数]、@str[字符串]等基础数据类型，以及核心的计算函数。
   ],
 )
