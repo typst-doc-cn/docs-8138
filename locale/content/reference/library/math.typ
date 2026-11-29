@@ -9,13 +9,13 @@
 #show: docs-category.with(
   title: babel(
     en: "Math",
-    zh-status: "need proofread",
+    zh-status: "proofread",
     zh: "数学",
   ),
   description: babel(
     en: "Documentation for math mode and the `math` module, which together enable high-quality math typesetting.",
-    zh-status: "need proofread",
-    zh: "Typst中与数学有关联的函数族的文档",
+    zh-status: "proofread",
+    zh: "数学模式与`math`模块的文档，二者共同实现高质量数学排版。",
   ),
   category: "math",
   scope: scope(std, "math"),
