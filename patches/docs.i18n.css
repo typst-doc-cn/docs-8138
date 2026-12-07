@@ -44,8 +44,8 @@
       text-underline-offset: 0.25em;
     }
 
-    code:not(pre code):not(td > a:first-child > code:first-child):not(.symbol-grid code):not(pre code) {
-      /* Increase spacing around Han characters, but not in code examples, @reference:syntax's tables, or @sym's grid */
+    code:not(pre code):not(:is(td, li) > a:first-child > code:first-child):not(.symbol-grid code):not(pre code) {
+      /* Increase spacing around Han characters, but not in code examples, definition lists on category pages, @reference:syntax's tables, or @sym's grid */
       margin-inline: 0.125em;
     }
 
