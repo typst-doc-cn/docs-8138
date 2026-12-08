@@ -28,7 +28,7 @@
 })
 
 = Typst术语 <typst-terms>
-下表以外的术语请与@reference:syntax\页保持一致，其次请与@guides:for-latex-users\保持一致。另外亦可参考#link("https://typst-jp.github.io/docs/glossary/")[用語集 – Typstドキュメント日本語版]。
+下表以外的术语请与@reference:syntax\页保持一致，其次请与@guides:for-latex-users\保持一致。另外亦可参考#link("https://typst-jp.github.io/docs/glossary/")[用語集 – Typstドキュメント日本語版]与#link("https://www.ctan.org/pkg/lshort-zh-cn")[lshort中文版]。
 
 #docs-table(
   table.header[英文原文][中文翻译][备注],
@@ -222,14 +222,14 @@
 
   [(square) bracket],
   [方括号],
-  `{[ ]}`,
+  [`{[ ]}`；应与方头括号【】区分],
 
   [angle bracket],
   [尖括号],
   `< >`,
 
   [(curly) brace],
-  [大括号],
+  [花括号],
   `{{ }}`,
 
   [slash],
