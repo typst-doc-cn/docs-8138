@@ -9,8 +9,8 @@
   ),
   description: babel(
     en: "Documentation for layout functionality that enables to precisely define how elements should be arranged on a page.",
-    zh-status: "need update",
-    zh: "Typst中与布局有关联的函数族的文档",
+    zh-status: "proofread",
+    zh: "关于布局功能的文档，利用这些功能可精确控制元素在页面上如何排布。",
   ),
   category: "layout",
 )
@@ -21,10 +21,10 @@
 
     By combining layout functions, you can create complex and automatic layouts.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    以不同方式在页面上排列元素。
+    在页面上按各种方式排布元素。
 
-    通过组合布局函数，您可以创建复杂且自动的布局。
+    组合使用这些布局函数，可以实现复杂而自动化的布局。
   ],
 )

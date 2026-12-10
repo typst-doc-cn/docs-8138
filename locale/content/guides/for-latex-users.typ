@@ -270,7 +270,7 @@ Note that the @raw[`raw` function] and syntax (e.g. ``` [`raw`]```) only work fo
   ],
   zh-status: "need proofread",
   zh: [
-    LaTeX十分依赖以反斜杠`\`开头的命令，它需要通过这些_宏_来排版、插入或改变内容。有些命令接受参数，通常使用大括号括起来。`\cite{rasmus}`
+    LaTeX十分依赖以反斜杠`\`开头的命令，它需要通过这些_宏_来排版、插入或改变内容。有些命令接受参数，通常使用花括号括起来。`\cite{rasmus}`
 
     Typst区分两种模式：@reference:scripting:blocks[「标记模式」和「脚本模式」]。默认处在「标记模式」下。此模式中，你可以直接编排文本、使用不同的语法结构，如`*使用星号标记粗体文本*`。而「脚本模式」下，则提供一个类似Python的编程语言，提供了输入、执行代码的选项。
 
@@ -442,7 +442,7 @@ If I had one more, I'd have
   ],
   zh-status: "need proofread",
   zh: [
-    在LaTeX中，例如 `\textbf{bold text}` 的命令通过大括号传入参数，并且只影响括号内的内容。而有些命令，比如 `\bfseries bold text`「起到开关的作用」(在LaTeX中这被叫做声明)，在这行命令后的所有内容都会受这个命令的影响。
+    在LaTeX中，例如 `\textbf{bold text}` 的命令通过花括号传入参数，并且只影响括号内的内容。而有些命令，比如 `\bfseries bold text`「起到开关的作用」(在LaTeX中这被叫做声明)，在这行命令后的所有内容都会受这个命令的影响。
 
     在Typst中，一个函数既可以用来影响文档的剩余部分，也可以只影响传入的参数。举例来说，`[#text(weight: "bold")[bold text]]` 仅仅会加粗传入的参数，而 `#set text(weight: "bold")` 的影响会持续「到当前块结束」（或者，如果不在内容块中，影响文档的剩余部分）。根据使用方式的不同（直接调用/在@reference:styling:set-rules[setrule]）可以直观的表示函数的作用方式。
   ],

@@ -4,13 +4,13 @@
 #show: docs-category.with(
   title: babel(
     en: "Text",
-    zh-status: "need proofread",
+    zh-status: "proofread",
     zh: "文本",
   ),
   description: babel(
     en: "Documentation for text styling functionality.",
-    zh-status: "need update",
-    zh: "Typst中与文本有关联的函数族的文档",
+    zh-status: "proofread",
+    zh: "文本样式功能的文档。",
   ),
   category: "text",
 )
@@ -21,10 +21,10 @@
 
     The @text[text function] is of particular interest.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
     文本样式。
 
-    其中@text[文本函数]尤其有趣。
+    建议重点关注@text[text函数]。
   ],
 )

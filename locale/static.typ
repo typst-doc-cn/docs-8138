@@ -2744,9 +2744,9 @@
       en: [
         The currently active Typst compiler version.
       ],
-      zh-status: "need proofread",
+      zh-status: "proofread",
       zh: [
-        当前活动的Typst编译器版本。
+        当前所用Typst编译器的版本。
       ],
     )
 
