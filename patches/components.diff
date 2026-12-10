@@ -1,17 +1,28 @@
 diff --git a/docs/components/base.typ b/docs/components/base.typ
-index c1252dac94..9d211aa423 100644
+index c1252dac94..46df013207 100644
 --- a/docs/components/base.typ
 +++ b/docs/components/base.typ
-@@ -31,6 +31,8 @@
+@@ -30,7 +30,18 @@
+   if type(body) == str {
      body.split("\n\n").first().replace("\n", " ")
    } else if body.has("children") {
-     body.children.split(parbreak()).first().join()
+-    body.children.split(parbreak()).first().join()
++    let it = body.children.split(parbreak()).first()
++    let newline = [
++    ]
++    if it.len() == 2 and it.first() == newline {
++      // `it.last()` might be a `styled` element containing multiple paragraphs.
++      // For example, `[⏎#babel(…)⏎…]`, where ⏎ means a newline.
++      oneliner(it.last())
++    } else {
++      it.join()
++    }
 +  } else if body.has("child") {
 +    oneliner(body.child)
    } else {
      body
    }
-@@ -174,7 +176,7 @@
+@@ -174,7 +185,7 @@
    // TODO: The tooltip counter could be replaced with a label-based mechanism.
    let id = "tooltip-" + str(tooltip-counter.get().first())
    html.span(aria-describedby: id, body)
@@ -20,7 +31,7 @@ index c1252dac94..9d211aa423 100644
      use-icon(12, "tooltip", "Question mark")
      html.div(
        id: id,
-@@ -228,6 +230,7 @@
+@@ -228,6 +239,7 @@
  #let search-box(..props) = html.div(class: "search", {
    icon(16, "search-gray", "Search")
    html.input(type: "search", ..props)
