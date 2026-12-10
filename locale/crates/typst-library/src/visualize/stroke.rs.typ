@@ -57,7 +57,7 @@
     ],
   ),
   "Stroke::construct": (
-    69,
+    77,
     [
       #babel(
         en: [

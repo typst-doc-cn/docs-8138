@@ -9,7 +9,7 @@ on:
         description: |
           The branch, tag or SHA in https://github.com/typst/typst.
           It does not need to match `TYPST_REF` in justfile exactly.
-        default: fe537181def05ba2760e305befd4fe8d245f06ce
+        default: 695ff9bbe3b5f24a28e57d147338c1cfc6f967b2
         type: string
     outputs:
       key:

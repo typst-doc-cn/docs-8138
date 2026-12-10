@@ -1099,6 +1099,51 @@
       the bytes.
     ],
   ),
+  "form.button.action.reset": babel(
+    en: [
+      Resets all fields in this form to their default values. Forbidden in all
+      versions of @pdf.standard:pdf-a.
+    ],
+  ),
+  "form.button.action.submit": babel(
+    en: [
+      Submits the filled-out form to the form's @form.target[submission
+        target]. Forbidden in @pdf.standard:pdf-a[PDF/A-1 through PDF/A-3].
+    ],
+  ),
+  "form.textbox.kind.fixed-width": babel(
+    en: [
+      The textbox is divided into as many equally spaced positions as the
+      value of `max-length`. The `max-length` property must be set. Only
+      supported in PDF export.
+    ],
+  ),
+  "form.textbox.kind.multi-line": babel(
+    en: [
+      The textbox's value can span multiple lines.
+    ],
+  ),
+  "form.textbox.kind.single-line": babel(
+    en: [
+      The textbox's value can only span a single line, that is, it cannot have
+      line breaks.
+    ],
+  ),
+  "form.widget.state.down": babel(
+    en: [
+      The user is clicking on the widget.
+    ],
+  ),
+  "form.widget.state.hovered": babel(
+    en: [
+      The user's cursor is hovering over the widget.
+    ],
+  ),
+  "form.widget.state.normal": babel(
+    en: [
+      The normal state, where the widget is not being interacted with.
+    ],
+  ),
   "gradient.conic.relative.parent": babel(
     en: [
       Relative to its parent (the parent's bounding box).

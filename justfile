@@ -1,7 +1,7 @@
 set minimum-version := '1.55.0'
 set shell := ["bash", "-uc"] # Some recipes requires brace expansion.
 
-TYPST_REF := "4dd1e4cab324b56927f598eb36c698f6a4e08825"
+TYPST_REF := "dadf1c6045842d44f7b7244ca9bb36f49d406afd"
 
 typstyle := "typstyle --line-width 120"
 
