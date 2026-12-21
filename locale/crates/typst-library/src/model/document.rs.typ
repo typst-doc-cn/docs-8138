@@ -1,7 +1,7 @@
 #import "/i18n-scope.typ": *
 #let live-item-data = resolve-lines((
   "DocumentElem": (
-    12,
+    14,
     [
       #babel(
         en: [
@@ -249,8 +249,45 @@
       ],
     ),
   ),
-  "DocumentElem::date": (
+  "DocumentElem::version": (
     3,
+    [
+      #babel(
+        en: [
+          A revision identifier for the document.
+
+          Can be either a structured @version or a non-empty string.
+
+          When exporting to PDF, the version is embedded in the file's metadata.
+          Note that this parameter defines the _document's_ version identifier,
+          which is not to be confused with the
+          @pdf.standard:pdf-versions[PDF version] of the exported file.
+        ],
+      )
+
+      #example(
+        title: [Structured form],
+        ```
+        #set document(version: version(1, 2))
+
+        #title[Spec v#context document.version]
+        This specification sets forth ...
+        ```,
+      )
+
+      #example(
+        title: [String form],
+        ```
+        #set document(version: "2025/Q4")
+
+        #title[Product catalog]
+        #emph[Revision #context document.version]
+        ```,
+      )
+    ],
+  ),
+  "DocumentElem::date": (
+    30,
     babel(
       en: [
         The document's creation date.

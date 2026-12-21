@@ -1,7 +1,7 @@
 #import "/i18n-scope.typ": *
 #let live-item-data = resolve-lines((
   "VecElem": (
-    18,
+    16,
     [
       #babel(
         en: [
