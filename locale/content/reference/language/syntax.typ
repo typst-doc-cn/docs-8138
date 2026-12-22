@@ -370,7 +370,7 @@ Once you have entered code mode with `#`, you don't need to use further hashes u
   [`{show: template}`],
   [@reference:styling:show-rules[Styling]],
 
-  [Context expression],
+  babel(en: [Context expression], zh-status: "proofread", zh: [上下文表达式]),
   [`{context text.lang}`],
   [@reference:context[Context]],
 

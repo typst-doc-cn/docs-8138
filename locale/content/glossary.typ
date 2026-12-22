@@ -61,8 +61,8 @@
 
   gap,
 
-  [context (block)],
-  [上下文 / 上下文块],
+  [context (block, expression)],
+  [上下文 / 上下文块 / 上下文表达式],
   [详见@reference:context],
 
   [context keyword],
