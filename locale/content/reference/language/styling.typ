@@ -1,4 +1,4 @@
-#import "/i18n-scope.typ": babel
+#import "/i18n-scope.typ": babel, note
 #import "/components/index.typ": docs-chapter
 
 #show: docs-chapter.with(
@@ -10,8 +10,8 @@
   route: "/reference/styling",
   description: babel(
     en: "All concepts needed to style your document with Typst.",
-    zh-status: "need proofread",
-    zh: "Typst中所有有关文档样式设置概念。",
+    zh-status: "proofread",
+    zh: "用Typst设置文档样式所需的全部概念。",
   ),
 )
 
@@ -19,9 +19,9 @@
   en: [
     Typst includes a flexible styling system that automatically applies styling of your choice to your document. With _set rules,_ you can configure basic properties of elements. This way, you create most common styles. However, there might not be a built-in property for everything you wish to do. For this reason, Typst further supports _show rules_ that can completely redefine the appearance of elements.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    Typst有一个自由的样式设置系统，可以按需自动格式化文档。_set规则_可以配置文档元素的基本属性，用来设置大多常用文档样式，但是有些样式设置并没有属性可设，因此Typst引入_show规则_，进而可以彻底的重设文档元素外观。
+    Typst的样式系统很灵活，您选的样式会自动应用到文档。利用_set规则_，您可以设置元素的基本属性，从而实现绝大多数样式。不过您想要的样式未必总有内置属性可设，所以Typst还支持_show规则_，允许完全重新定义元素的显示方式。
   ],
 )
 
@@ -30,9 +30,9 @@
   en: [
     With set rules, you can customize the appearance of elements. They are written as a @function[function call] to an @function:element-functions[element function] preceded by the `{set}` keyword (or `[#set]` in markup). Only optional parameters of that function can be provided to the set rule. Refer to each function's documentation to see which parameters are optional. In the example below, we use two set rules to change the @text.font[font family] and @heading.numbering[heading numbering].
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    使用set规则，可以自定义文档元素的外观，这些规则以`{set}`关键字作为开始标记（在标记模式下使用`[#set]`），紧随一个文档元素的@function[函数调用]，set函数调用时，仅有特定参数可被允许使用，可以参考该函数文档查看有那些参数可以用于set规则。下面示例，使用了两个set规则来改变@text.font[文档字体]和@heading.numbering[标题数字]。
+    set规则可以定制元素样式。其写法类似于@function:element-functions[元素函数]的@function[函数调用]，不过前面要加上`{set}`关键字（标记模式下为`[#set]`）。只有函数的可选参数才能用于set规则，具体哪些参数可选请参阅各函数的文档。下例中，两条set规则分别修改了@heading.numbering[章节标题编号]（heading numbering）与@text.font[字体]（text font）。
   ],
 )
 
@@ -51,9 +51,9 @@ your document.
   en: [
     A top level set rule stays in effect until the end of the file. When nested inside of a code or content block, it is only in effect until the end of that block. With a block, you can thus restrict the effect of a rule to a particular segment of your document. Below, we use a content block to scope the list styling to one particular list.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    顶层set规则一直作用到文件结束，当在块内使用时，只作用到块结束。这样使用块，可以限制set规则只总用于文档的特定片段。下面示例使用了文档内容块来限制列表样式设置只作用于特定列表。
+    文件顶层的set规则，会一直作用到文件结尾；而写在脚本块或内容块中的set规则，只会作用到该块结尾。所以套上这些块，就能把规则的作用域限制到文档的某一部分。下例就用内容块把项目符号列表的样式限制到了特定列表。
   ],
 )
 
@@ -71,9 +71,9 @@ This one is not:
   en: [
     Sometimes, you'll want to apply a set rule conditionally. For this, you can use a _set-if_ rule.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    有时，想要实现特定条件下set规则才有效，可以使用_set-if_规则。
+    有时希望set规则只在特定条件下生效，这时可用_set-if_规则。
   ],
 )
 
@@ -92,9 +92,9 @@ This one is not:
   en: [
     With show rules, you can deeply customize the look of a type of element. The most basic form of show rule is a _show-set rule._ Such a rule is written as the `{show}` keyword followed by a @selector[selector], a colon and then a set rule. The most basic form of selector is an @function:element-functions[element function]. This lets the set rule only apply to the selected element. In the example below, headings become dark blue while all other text stays black.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    使用show规则可以深度定制特定类型文档元素的外观，最常用的基本形式是_show-set规则_，以`{show}`关键字作为开始标记，紧随一个@selector[选择器]，一个冒号，最后是一个set规则。最常见的选择器是一个@function:element-functions[文档元素函数名]，是set规则用来选择相关文档元素的。下面示例中，标题变为深蓝色，其他文本保持黑色。
+    show规则可以深度定制一类元素的显示方式。最常用的基本形式是_show-set规则_。其写法是`{show}`关键字加@selector[选择器]、冒号，再加一条set规则。最基本的选择器是@function:element-functions[元素函数]，它会让set规则只应用于相应元素。下例中，章节标题会变成深蓝色，而其它字保持黑色不变。
   ],
 )
 
@@ -115,9 +115,19 @@ But this stays black.
 
     For this example, we also wanted center alignment and a different font. While we could've added these set rules into the existing show rule, we instead added them as separate show-set rules. This is good practice because now these rules can still be overridden by later show-set rules in the document, keeping styling composable. In contrast, set rules within a transformational show rule would not be overridable anymore.
   ],
-  zh-status: "need update",
+  zh-status: "proofread",
   zh: [
-    使用show-set规则，可以混搭各种函数属性，来实现各种不同的效果，但这也仍然局限于Typst预定义的功能。为了最大限度的灵活设置，可以使用函数式show规则，用来定义如何从0开始格式化文档元素。使用一个@function[函数]来替换show-set规则中的set规则，这个函数以未知文档元素作为参数，返回任意文档内容，函数的文档元素参数有各种不同的@reference:scripting:fields[属性字段]。下面示例中用一个函数式show规则格式化一个虚构的百科全书标题。
+    show-set规则可以组合不同函数的属性实现不同效果，但仍限于Typst内置的功能。如想更灵活，您可改用_转换式_show规则，从头定义元素的显示方式。这类show规则的写法是把show-set规则冒号后的set规则换成任意@function[函数]，这个函数接收目标元素并返回任意内容。该函数往往会按@function:unnamed[无名函数语法]就地用 `{it => ..}` 定义，其参数习惯上命名为`it`。
+
+    该函数收到的元素带有若干@reference:scripting:fields[字段]，对应于相应元素函数的参数。下面我们定义一条show规则，为某部奇幻百科全书设置章节标题的格式。
+
+    这条show规则会在标题两边加上波浪号（必须用反斜杠转义，否则会解释为无间断空格），以斜体强调标题，并在标题后写上章节编号。
+
+    此例还会让标题居中并改换字体。确实可以把这些set规则加进之前的show规则，但写成单独的show-set规则更好。因为这样写的规则能被文中后续show-set规则覆盖，更容易组合样式；而转换式show规则内的set规则就无法再被覆盖了。
+
+    #note[
+      【译注】关于前后规则的覆盖关系，中文社区导航站「#link("https://typst-doc-cn.github.io/guide/FAQ/strong-emph.html")[如何控制嵌套emph和strong的样式]」有更细致的讲解。
+    ]
   ],
 )
 
@@ -162,26 +172,27 @@ gets extra style points.
     - *Label:* `{show <intro>: ..}` \
       Select and transform elements that have the specified label. See the documentation of the @label[`label` type] for more details.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    与set规则类似，show规则也一直作用到文档或者当前块的结束。
+    与set规则类似，show规则的作用域也是持续到它所在块或文件的结尾。
 
-    show规则的右边部分不仅可以是一个函数，也可以是一个字符串常量或者文档内容块，用来直接替换文档元素。show规则的左边部分也可以是_下面类型的选择器_，用来定义哪些文档元素会被转换：
+    show规则的冒号右侧，除了能放函数，也能放字符串或内容块，表示直接替换相应元素。而show规则的冒号左侧，除了指定元素函数，还能指定其它各种_选择器_，选择要应用于哪些东西：
+    // 翻译时忽略了以上第一句中 literal string 的 literal，因为存储于变量的字符串其实也能用；同时把以上第二句的 function 当作 element function 翻译，以与前文「最基本的选择器是元素函数」对应。
 
-    - *所有文档：* `{show: rest => ..}` \
-      转换 show 规则后的所有文档元素，这样就免于将所有文档元素都包含在一个巨大的函数调用中，来实现更复杂的布局。
+    - *全部内容：*`{show: rest => ..}` \
+      应用于show规则后的全部内容。这可用于实现复杂的全篇布局，同时避免把整篇文档写成一个巨大的函数调用。
 
-    - *特定文本：* `{show "Text": ..}` \
-      设置特定文本样式，转变或替换特定文本。
+    - *特定文本：*`{show "Text": ..}` \
+      应用于特定文本，设置其样式，或者转换、替换它。
 
-    - *正则表达式：* `{show regex("\w+"): ..}` \
-      更自由的选择并转换匹配特定正则表达式的文本，详见于@regex[regex 函数]文档。
+    - *正则表达式：*`{show regex("\w+"): ..}` \
+      用正则表达式更灵活地匹配并转换文本。详见@regex[`regex`类型]的文档。
 
-    - *字段选择函数：* `{show heading.where(level: 1): ..}` \
-      转换具有特定字段的文档元素。比如，可以只设置文档一级标题样式。
+    - *元素函数加字段：*`{show heading.where(level: 1): ..}` \
+      只应用于具有相应字段的元素。例如，您可能想只更改一级标题的样式。
 
-    - *标签：* `{show <intro>: ..}` \
-      选择并转换具有特定标签的文档元素，详见于@label[标签函数]文档。
+    - *标签：*`{show <intro>: ..}` \
+      只应用于具有相应标签的元素。详见@label[`label`类型]的文档。
   ],
 )
 

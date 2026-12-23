@@ -338,7 +338,7 @@ Once you have entered code mode with `#`, you don't need to use further hashes u
   [`{min(..nums)}`],
   [@arguments[Arguments]],
 
-  babel(en: [Unnamed function], zh-status: "need proofread", zh: [匿名函数]),
+  babel(en: [Unnamed function], zh-status: "proofread", zh: [无名函数]),
   [`{(x, y) => x + y}`],
   [@function:unnamed[Function]],
 
@@ -362,11 +362,11 @@ Once you have entered code mode with `#`, you don't need to use further hashes u
   [`{show heading: set block(..)}`],
   [@reference:styling:show-rules[Styling]],
 
-  babel(en: [Show rule with function], zh-status: "need proofread", zh: [函数式show规则]),
+  babel(en: [Show rule with function], zh-status: "proofread", zh: [用函数转换的show规则]),
   [`{show raw: it => {..}}`],
   [@reference:styling:show-rules[Styling]],
 
-  babel(en: [Show-everything rule], zh-status: "need proofread", zh: [show-everything 规则]),
+  babel(en: [Show-everything rule], zh-status: "proofread", zh: [show-全部规则]),
   [`{show: template}`],
   [@reference:styling:show-rules[Styling]],
 
