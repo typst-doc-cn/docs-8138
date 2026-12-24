@@ -85,7 +85,7 @@
 
   [code block],
   [脚本块],
-  [出现于@tutorial:formatting:show-rules，应与raw block区分],
+  [出现于@tutorial:formatting:show-rules\与@reference:scripting:blocks，应与raw block区分],
 
   [math (mode)],
   [数学公式 / 数学模式],
@@ -104,6 +104,12 @@
   [block-level math],
   [独行公式#footnote[避免将block-level译作「块级」。尽管「块级」一词本身无歧义，但它容易让人误以为「内容块」之类的都算block-level。]],
   [可灵活翻译成「独占整行#footnote[注意不能译作「独占一行」。]」等],
+
+  gap,
+
+  [join],
+  [串接 / 串接合并],
+  [出现于@reference:scripting:blocks、@array.join\等],
 
   gap,
 
@@ -251,6 +257,28 @@
   [non-breaking/no-break space],
   [无间断空格#footnote[参考 GB/T 13000—2025 的 §17.2 间隔字符。主流说法还有「不换行空格」，但普通空格只是提供断行机会，也不一定换行。]],
   [U+00A0],
+
+  [hash],
+  [井号],
+  `#`,
+
+  gap,
+
+  [codepoint / code point],
+  [码位#footnote[参考 GB/T 13000—2025 的 §7.3 码位类型。]],
+  [出现于@str.codepoints\等],
+
+  [grapheme],
+  [字素#footnote[参考 GB/T 13000—2025 的 §21.7 组合用字素连接符。]],
+  [],
+
+  [grapheme cluster],
+  [字素簇],
+  [出现于@str.clusters\等],
+
+  [combining character],
+  [组合用字符#footnote[参考 GB/T 13000—2025 的 §21 组合用字符。]],
+  [出现于@str.normalize],
 
   gap,
 

@@ -128,7 +128,7 @@ Once you have entered code mode with `#`, you don't need to use further hashes u
   [`[~]`, `[---]`],
   [@reference:symbols:shorthands[Symbols]],
 
-  babel(en: [Code expression], zh-status: "need proofread", zh: [代码表达式]),
+  babel(en: [Code expression], zh-status: "proofread", zh: [脚本表达式]),
   [`[#rect(width: 1cm)]`],
   [@reference:scripting:expressions[Scripting]],
 
@@ -207,7 +207,7 @@ Once you have entered code mode with `#`, you don't need to use further hashes u
   [`[$floor(x)$]`],
   [@math[Math]],
 
-  babel(en: [Code expression], zh-status: "need proofread", zh: [代码表达式]),
+  babel(en: [Code expression], zh-status: "proofread", zh: [脚本表达式]),
   [`[$#rect(width: 1cm)$]`],
   [@reference:scripting:expressions[Scripting]],
 
@@ -298,27 +298,27 @@ Once you have entered code mode with `#`, you don't need to use further hashes u
   [`{[*Hello*]}`],
   [@reference:scripting:blocks[Scripting]],
 
-  babel(en: [Parenthesized expression], zh-status: "need proofread", zh: [括号表达式]),
+  babel(en: [Parenthesized expression], zh-status: "proofread", zh: [括起来的表达式]),
   [`{(1 + 2)}`],
   [@reference:scripting:blocks[Scripting]],
 
-  babel(en: [Array], zh-status: "need proofread", zh: [数组]),
+  babel(en: [Array], zh-status: "proofread", zh: [数组]),
   [`{(1, 2, 3)}`],
   [@array[Array]],
 
-  babel(en: [Dictionary], zh-status: "need proofread", zh: [字典]),
+  babel(en: [Dictionary], zh-status: "proofread", zh: [字典]),
   [`{(a: "hi", b: 2)}`],
   [@dictionary[Dictionary]],
 
-  babel(en: [Unary operator], zh-status: "need proofread", zh: [一元运算符]),
+  babel(en: [Unary operator], zh-status: "proofread", zh: [一元运算符]),
   [`{-x}`],
   [@reference:scripting:operators[Scripting]],
 
-  babel(en: [Binary operator], zh-status: "need proofread", zh: [二元运算符]),
+  babel(en: [Binary operator], zh-status: "proofread", zh: [二元运算符]),
   [`{x + y}`],
   [@reference:scripting:operators[Scripting]],
 
-  babel(en: [Assignment], zh-status: "need proofread", zh: [赋值]),
+  babel(en: [Assignment], zh-status: "proofread", zh: [赋值]),
   [`{x = 1}`],
   [@reference:scripting:operators[Scripting]],
 
@@ -326,11 +326,11 @@ Once you have entered code mode with `#`, you don't need to use further hashes u
   [`{x.y}`],
   [@reference:scripting:fields[Scripting]],
 
-  babel(en: [Method call], zh-status: "need proofread", zh: [方法调用]),
+  babel(en: [Method call], zh-status: "proofread", zh: [方法调用]),
   [`{x.flatten()}`],
   [@reference:scripting:methods[Scripting]],
 
-  babel(en: [Function call], zh-status: "need proofread", zh: [函数调用]),
+  babel(en: [Function call], zh-status: "proofread", zh: [函数调用]),
   [`{min(x, y)}`],
   [@function[Function]],
 
@@ -342,11 +342,11 @@ Once you have entered code mode with `#`, you don't need to use further hashes u
   [`{(x, y) => x + y}`],
   [@function:unnamed[Function]],
 
-  babel(en: [Let binding], zh-status: "need proofread", zh: [let绑定]),
+  babel(en: [Let binding], zh-status: "proofread", zh: [let绑定]),
   [`{let x = 1}`],
   [@reference:scripting:bindings[Scripting]],
 
-  babel(en: [Named function], zh-status: "need proofread", zh: [命名函数]),
+  babel(en: [Named function], zh-status: "proofread", zh: [命名函数]),
   [`{let f(x) = 2 * x}`],
   [@function[Function]],
 
@@ -374,19 +374,19 @@ Once you have entered code mode with `#`, you don't need to use further hashes u
   [`{context text.lang}`],
   [@reference:context[Context]],
 
-  babel(en: [Conditional], zh-status: "need proofread", zh: [条件表语句]),
+  babel(en: [Conditional], zh-status: "proofread", zh: [条件控制]),
   [`{if x == 1 {..} else {..}}`],
   [@reference:scripting:conditionals[Scripting]],
 
-  babel(en: [For loop], zh-status: "need proofread", zh: [for循环]),
+  babel(en: [For loop], zh-status: "proofread", zh: [for循环]),
   [`{for x in (1, 2, 3) {..}}`],
   [@reference:scripting:loops[Scripting]],
 
-  babel(en: [While loop], zh-status: "need proofread", zh: [while循环]),
+  babel(en: [While loop], zh-status: "proofread", zh: [while循环]),
   [`{while x < 10 {..}}`],
   [@reference:scripting:loops[Scripting]],
 
-  babel(en: [Loop control flow], zh-status: "need proofread", zh: [循环流程控制]),
+  babel(en: [Loop control flow], zh-status: "proofread", zh: [循环控制流]),
   [`{break, continue}`],
   [@reference:scripting:loops[Scripting]],
 
@@ -394,15 +394,15 @@ Once you have entered code mode with `#`, you don't need to use further hashes u
   [`{return x}`],
   [@function[Function]],
 
-  babel(en: [Include module], zh-status: "need proofread", zh: [include模块]),
+  babel(en: [Include module], zh-status: "proofread", zh: [导入内容]),
   [`{include "bar.typ"}`],
   [@reference:scripting:modules[Scripting]],
 
-  babel(en: [Import module], zh-status: "need proofread", zh: [import模块]),
+  babel(en: [Import module], zh-status: "proofread", zh: [导入模块]),
   [`{import "bar.typ"}`],
   [@reference:scripting:modules[Scripting]],
 
-  babel(en: [Import items from module], zh-status: "need proofread", zh: [从模块内import条目]),
+  babel(en: [Import items from module], zh-status: "proofread", zh: [导入模块中的项目]),
   [`{import "bar.typ": a, b, c}`],
   [@reference:scripting:modules[Scripting]],
 
@@ -464,7 +464,7 @@ I got an ice cream for
 \$1.50! \u{1f600}
 ```
 
-= Identifiers <identifiers>
+= #babel(en: [Identifiers], zh-status: "proofread", zh: [标识符]) <identifiers>
 Names of variables, functions, and so on (_identifiers_) can contain letters, numbers, hyphens (`-`), and underscores (`_`). They must start with a letter or an underscore.
 
 More specifically, the identifier syntax in Typst is based on the #link("https://www.unicode.org/reports/tr31/")[Unicode Standard Annex \#31], with two extensions: Allowing `_` as a starting character, and allowing both `_` and `-` as continuing characters.

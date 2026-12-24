@@ -213,6 +213,20 @@
       en: [
         Returns the grapheme clusters of the string as an array of substrings.
       ],
+      zh-status: "proofread",
+      zh: [
+        返回字符串的各个字素簇，形式是子字符串数组。
+
+        #note[
+          【译注】一个字素簇通常对应一个码位，但也有可能对应一串码位，例如旗帜表情符号和特定@str.normalize.form[形式]的汉语拼音。
+
+          ```example
+          #"🇲🇴".clusters()
+
+          #"Àomén".clusters().join[, ]
+          ```
+        ]
+      ],
     ),
   ),
   "Str::codepoints": (
@@ -220,6 +234,20 @@
     babel(
       en: [
         Returns the Unicode codepoints of the string as an array of substrings.
+      ],
+      zh-status: "proofread",
+      zh: [
+        返回字符串的各个Unicode码位，形式是子字符串数组。
+
+        #note[
+          【译注】请对比@str.clusters。
+
+          ```example
+          #"🇲🇴".codepoints()
+
+          #"Àomén".codepoints().join[, ]
+          ```
+        ]
       ],
     ),
   ),
@@ -279,6 +307,12 @@
 
           This is useful when manipulating strings containing Unicode combining
           characters.
+        ],
+        zh-status: "proofread",
+        zh: [
+          将字符串表示成指定的Unicode规范化形式。
+
+          处理含有Unicode组合用字符的字符串时，这非常有用。
         ],
       )
 
