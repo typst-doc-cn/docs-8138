@@ -280,6 +280,10 @@
   [组合用字符#footnote[参考 GB/T 13000—2025 的 §21 组合用字符。]],
   [出现于@str.normalize],
 
+  [Unicode Standard Annex],
+  [Unicode规范附录#footnote[参考 GB/T 13000—2025 的 §22 规范化形式。]],
+  [出现于@reference:syntax:identifiers；参考#link("https://unicode.org/reports/about-reports.html#Types")[Unicode技术报告分类]],
+
   gap,
 
   [typesetting, typography, typographic],
