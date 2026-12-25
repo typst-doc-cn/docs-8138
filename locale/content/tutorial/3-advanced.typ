@@ -37,7 +37,7 @@
 
 #babel(
   en: [
-    Next, move your project into the team: Open it, going to its settings by choosing the gear icon in the left toolbar and selecting your new team from the owners dropdown. Don't forget to save your changes!
+    Next, move your project into the team: Open it, going to its settings by choosing the gear icon in the left toolbar and selecting your new team from the Location dropdown. Don't forget to save your changes!
 
     Now, your supervisor can also edit the project and you can both see the changes in real time. You can join our #link("https://discord.gg/2uDybryKPe")[Discord server] to find other users and try teams with them!
   ],
@@ -65,7 +65,7 @@
     - The font should be an 11pt serif font
     - The title should be in 17pt and bold
     - The paper contains a single-column abstract and two-column main text
-    - The abstract should be centered
+    - The abstract should be ragged and centered
     - The main text should be justified
     - First level section headings should be 13pt, centered, and rendered in small capitals
     - Second level headings are run-ins, italicized and have the same size as the body text
@@ -176,7 +176,7 @@
 
 #babel(
   en: [
-    You can see that the title is already boldfaced and has some space around it. However, it is left-aligned and not exactly 17pt large. Hence, we need to adjust its appearance. The title function does not come with any arguments for font or text size we could set. Instead, these properties are defined on the `text` and `align` functions.
+    You can see that the title is already boldfaced and has some space around it. However, it is not exactly 17pt large and is left-aligned. Hence, we need to adjust its appearance. The title function does not come with any arguments for text size or alignment we could set. Instead, these properties are defined on the `text` and `align` functions.
   ],
   zh-status: "proofread",
   zh: [
@@ -271,7 +271,7 @@
 >>>   A Fluid Dynamic Model
 >>>   for Glacier Flow
 >>> ]
-
+>>>
 #grid(
   columns: (1fr, 1fr),
   align(center)[
@@ -849,7 +849,7 @@
       - The font should be an 11pt serif font
       - The title should be in 17pt and bold
       - The paper contains a single-column abstract and two-column main text
-      - The abstract should be centered
+      - The abstract should be ragged and centered
       - The main text should be justified
       - First level section headings should be centered, rendered in small caps and in 13pt
       - Second level headings are run-ins, italicized and have the same size as the body text
@@ -891,7 +891,7 @@
 
     The paper was a great success! You've met a lot of like-minded researchers at the conference and are planning a project which you hope to publish at the same venue next year. You'll need to write a new paper using the same style guide though, so maybe now you want to create a time-saving template for you and your team?
 
-    In the next section, we will learn how to create templates that can be reused in multiple documents. This is a more advanced topic, so feel free to come back to it later if you don't feel up to it right now.
+    In the next chapter, we will learn how to create templates that can be reused in multiple documents. This is a more advanced topic, so feel free to come back to it later if you don't feel up to it right now.
   ],
   zh-status: "proofread",
   zh: [
@@ -899,6 +899,6 @@
 
     这篇论文大获成功！您在会议上遇到了很多志同道合的研究者，并计划了一个项目，希望明年在同一会议发表。不过，您需按相同样式规范再写一篇论文，所以也许您现在想为自己和团队建个能节省时间的模板？
 
-    在下一节中，我们将学习如何创建可被多篇文档复用的模板。这个主题更高级，所以如果您觉得现在并没有必要了解，可以之后再回来看。
+    在下一章中，我们将学习如何创建可被多篇文档复用的模板。这个主题更高级，所以如果您觉得现在并没有必要了解，可以之后再回来看。
   ],
 )

@@ -29,19 +29,65 @@
       ),
       definitions: math-items("serif", "sans", "frak", "mono", "bb", "cal", "scr"),
       description: "Documentation for functions which allow switching to alternative math typefaces.",
-      docs: babel(
-        en: [
-          Alternate typefaces within formulas.
+      docs: [
+        #babel(
+          en: [
+            Alternate typefaces within formulas.
 
-          These functions are distinct from the @text function because math fonts contain multiple variants of each letter.
-        ],
-        zh-status: "proofread",
-        zh: [
-          在公式中切换一个字体的各种变体。
+            These functions are distinct from the @text function because math fonts contain multiple variants of each letter.
 
-          这些函数与@text\函数不同，因为一个数学字体会给每个字母提供多种变体。
-        ],
-      ),
+            These functions can be composed with @math:styles[math style functions]. The following shows all possible variants and styles for the default math font.
+          ],
+          zh-status: "need update",
+          zh: [
+            在公式中切换一个字体的各种变体。
+
+            这些函数与@text\函数不同，因为一个数学字体会给每个字母提供多种变体。
+          ],
+        )
+
+        ```preview
+        #set page(height: auto, width: auto, margin: 1em)
+
+        #let fmt(variant) = {
+          let grid = grid.with(gutter: 0.5em)
+
+          let body = $variant(e^(i X))$
+          let matrix = if variant == math.mono {
+            $body$
+          } else if variant in (math.frak, math.cal, math.scr) {
+            $italic(body) thick bold(italic(body))$
+          } else if variant == math.bb {
+            grid(columns: 1, $italic(body)$, $upright(body)$)
+          } else {
+            grid(
+              columns: 2,
+              $italic(body)$, $bold(italic(body))$,
+              $upright(body)$, $bold(upright(body))$,
+            )
+          }
+
+          ([#variant], matrix)
+        }
+
+        #set align(horizon)
+        #table(
+          columns: 6,
+          stroke: (x, y) => if calc.even(x) { (right: 0.5pt + gray) },
+          align: (right, left),
+          inset: (x: 0.25em, y: 0.25em),
+          row-gutter: (0.5em, 1em),
+          column-gutter: (0em, 2.5em) * 3,
+
+          ..fmt(math.serif).map(table.cell.with(rowspan: 2)),
+          ..fmt(math.cal),
+          ..fmt(math.frak).map(table.cell.with(rowspan: 2)),
+          ..fmt(math.scr),
+
+          ..fmt(math.sans), ..fmt(math.bb), ..fmt(math.mono),
+        )
+        ```
+      ],
     ),
     (
       name: "styles",
@@ -52,24 +98,45 @@
       ),
       definitions: math-items("upright", "italic", "bold"),
       description: "Documentation for functions which allow switching to alternative math letterforms.",
-      docs: babel(
-        en: [
-          Alternate letterforms within formulas.
+      docs: [
+        #babel(
+          en: [
+            Alternate letterforms within formulas.
 
-          These functions are distinct from the @text function because math fonts contain multiple variants of each letter.
-        ],
-        // https://github.com/typst/typst/pull/9150 changed _multiple variants_ to _multiple styles_.
-        // This PR has not been merged as of 2026-12-07, so en and zh are slightly inconsistent.
-        zh-status: "proofread",
-        zh: [
-          // variants 和 styles 两页的函数都是切换 Unicode 码位，而 Typst 0.15.0 的更新日志还把 variants 页的`cal`称作 letterform。
-          // 因此这里的 letterform 就变通翻译了。
-          // 另可参考 justfont 口袋书：https://learn.justfont.com/pocketbook/basic-terminology/letterform
-          在公式中切换一个字体的各种粗细与正斜样式。
+            These functions are distinct from the @text function because math fonts contain multiple styles of each letter.
 
-          这些函数与@text\函数不同，因为一个数学字体会给每个字母提供多种样式。
-        ],
-      ),
+            As shown below, the @math.bold[`bold`] function can be used together with @math.italic[`italic`] or @math.upright[`upright`]. You may also use @math:variants[math variant functions] for alternative typefaces.
+          ],
+          zh-status: "need update",
+          zh: [
+            // variants 和 styles 两页的函数都是切换 Unicode 码位，而 Typst 0.15.0 的更新日志还把 variants 页的`cal`称作 letterform。
+            // 因此这里的 letterform 就变通翻译了。
+            // 另可参考 justfont 口袋书：https://learn.justfont.com/pocketbook/basic-terminology/letterform
+            在公式中切换一个字体的各种粗细与正斜样式。
+
+            这些函数与@text\函数不同，因为一个数学字体会给每个字母提供多种样式。
+          ],
+        )
+
+        ```preview
+        #set page(height: auto, width: auto)
+        #table(
+          columns: 3,
+          stroke: none,
+          align: (right, center, center),
+
+          table.hline(y: 1, stroke: 0.5pt + gray),
+          table.vline(x: 1, stroke: 0.5pt + gray),
+
+          [], [], [*bold*],
+          ..for row in range(2) {
+            let header = ([_italic_], [upright]).at(row)
+            let body = ($e^(i X)$, $upright(e^(i X))$).at(row)
+            (header, $body$, $bold(body)$)
+          },
+        )
+        ```
+      ],
     ),
     (
       name: "sizes",

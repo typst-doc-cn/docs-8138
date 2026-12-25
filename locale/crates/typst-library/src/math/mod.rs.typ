@@ -1,7 +1,7 @@
 #import "/i18n-scope.typ": *
 #let live-item-data = resolve-lines((
   "ClassElem": (
-    209,
+    212,
     [
       #babel(
         en: [

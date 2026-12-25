@@ -268,7 +268,7 @@
     ],
   ),
   "TextElem::stroke": (
-    22,
+    23,
     [
       #babel(
         en: [
@@ -282,7 +282,7 @@
     ],
   ),
   "TextElem::tracking": (
-    8,
+    23,
     [
       #babel(
         en: [

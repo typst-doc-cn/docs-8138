@@ -28,7 +28,7 @@
 = #babel(en: [Set rules], zh-status: "proofread", zh: [set规则]) <set-rules>
 #babel(
   en: [
-    As we have seen in the previous chapter, Typst has functions that _insert_ content (e.g. the @image function) and others that _manipulate_ content that they received as arguments (e.g. the @align function). The first impulse you might have when you want, for example, to change the font, could be to look for a function that does that and wrap the complete document in it.
+    As we have seen in the previous chapter, Typst has functions that _insert_ content (e.g. the @image function) and others that _manipulate_ content that they received as arguments (e.g. the @figure function). The first impulse you might have when you want, for example, to change the font, could be to look for a function that does that and wrap the complete document in it.
   ],
   zh-status: "proofread",
   zh: [
@@ -341,7 +341,7 @@ behaviour of these natural structures.
   en: [
     You are already pretty happy with how this turned out. But one last thing needs to be fixed: The report you are writing is intended for a larger project and that project's name should always be accompanied by a logo, even in prose.
 
-    You consider your options. You could add an `[#image("logo.svg")]` call before every instance of the logo using search and replace. That sounds very tedious. Instead, you could maybe @function:defining-functions[define a custom function] that always yields the logo with its image. However, there is an even easier way:
+    You consider your options. You could add an `[#image("logo.svg")]` call before every instance of the project name using search and replace. That sounds very tedious. Instead, you could maybe @function:defining-functions[define a custom function] that always yields the logo with its image. However, there is an even easier way:
 
     With show rules, you can redefine how Typst displays certain elements. You specify which elements Typst should show differently and how they should look. Show rules can be applied to instances of text, many functions, and even the whole document.
   ],
@@ -388,12 +388,12 @@ project of the Artos Institute.
   en: [
     You now know how to apply basic formatting to your Typst documents. You learned how to set the font, justify your paragraphs, change the page dimensions, and add numbering to your headings with set rules. You also learned how to use a basic show rule to change how text appears throughout your document.
 
-    You have handed in your report. Your supervisor was so happy with it that they want to adapt it into a conference paper! In the next section, we will learn how to format your document as a paper using more advanced show rules and functions.
+    You have handed in your report. Your supervisor was so happy with it that they want to adapt it into a conference paper! In the next chapter, we will learn how to format your document as a paper using more advanced show rules and functions.
   ],
   zh-status: "proofread",
   zh: [
     现在您已知道如何设置Typst文档的基本格式。您学习了如何设置字体、两端对齐段落、更改页面尺寸，以及用set规则给章节标题编号。您还学习了如何使用基本的show规则来更改文本在整个文档中的显示方式。
 
-    您提交了报告。您的导师对此非常满意，想将其改编成会议论文！在下一节中，我们将学习如何使用更高级的show规则和函数将文档编排为论文。
+    您提交了报告。您的导师对此非常满意，想将其改编成会议论文！在下一章中，我们将学习如何使用更高级的show规则和函数将文档编排为论文。
   ],
 )
