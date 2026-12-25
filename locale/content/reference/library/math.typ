@@ -38,11 +38,13 @@
 
             These functions can be composed with @math:styles[math style functions]. The following shows all possible variants and styles for the default math font.
           ],
-          zh-status: "need update",
+          zh-status: "proofread",
           zh: [
             在公式中切换一个字体的各种变体。
 
             这些函数与@text\函数不同，因为一个数学字体会给每个字母提供多种变体。
+
+            这些函数可与@math:styles[数学样式函数]复合使用。以下展示了默认数学字体支持的所有变体与样式。
           ],
         )
 
@@ -107,7 +109,7 @@
 
             As shown below, the @math.bold[`bold`] function can be used together with @math.italic[`italic`] or @math.upright[`upright`]. You may also use @math:variants[math variant functions] for alternative typefaces.
           ],
-          zh-status: "need update",
+          zh-status: "proofread",
           zh: [
             // variants 和 styles 两页的函数都是切换 Unicode 码位，而 Typst 0.15.0 的更新日志还把 variants 页的`cal`称作 letterform。
             // 因此这里的 letterform 就变通翻译了。
@@ -115,6 +117,8 @@
             在公式中切换一个字体的各种粗细与正斜样式。
 
             这些函数与@text\函数不同，因为一个数学字体会给每个字母提供多种样式。
+
+            如下例所示，@math.bold[`bold`]函数可与@math.italic[`italic`]或@math.upright[`upright`]复合使用。此外，还可用@math:variants[数学变体函数]切换字体的各种变体。
           ],
         )
 
