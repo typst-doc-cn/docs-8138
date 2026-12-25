@@ -1,5 +1,5 @@
-#import "/i18n-scope.typ": babel
-#import "/components/index.typ": docs-chapter
+#import "/i18n-scope.typ": babel, note
+#import "/components/index.typ": docs-chapter, short-or-long
 
 #show: docs-chapter.with(
   title: babel(
@@ -10,8 +10,8 @@
   route: "/reference/context",
   description: babel(
     en: "How to deal with content that reacts to its location in the document.",
-    zh-status: "need proofread",
-    zh: "如何处理对文档中位置做出反应的内容。",
+    zh-status: "proofread",
+    zh: "如何让文档内容响应上下文信息。",
   ),
 )
 
@@ -23,13 +23,17 @@
 
     Aside from explicit context expressions, context is also established implicitly in some places that are also aware of their location in the document: @reference:styling:show-rules[Show rules] provide context #footnote[Currently, all show rules provide @reference:context:style-context[style context], but only show rules on @location:locatable[locatable] elements provide a @reference:context:location-context[location context].] and numberings in the outline, for instance, also provide the proper context to resolve counters.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    有时，我们希望创建响应其文档位置的内容。这可能是一个依赖于配置文本语言的本地化短语，或者像标题编号这样简单的东西，它根据前面有多少标题打印正确的值。然而，Typst代码本身并不直接意识到它在文档中的位置。源文本开头的某些代码可能会产生位于文档末尾的内容。
+    有时希望文档内容能响应上下文信息。例如希望一个短语能响应文本语言设置，从而选择相应翻译；又如希望章节标题编号能响应它在文中的位置，从而按此前章节数量正确输出数值。然而单凭Typst脚本无法确定上下文信息。一段脚本即使写于源文件开头，其渲染位置也可能在全文结尾。
 
-    为了产生响应其周围环境的内容，我们必须明确地指示Typst：我们使用`{context}`关键字，它前面是一个表达式，并确保它以已知的环境计算。作为回报，上下文表达式本身变得不透明。我们无法直接访问来自它的任何结果，因为它是上下文的：没有一个是正确的结果，可能会有多个结果在文档的不同地方。因此，所有依赖于上下文数据的内容必须发生在上下文表达式内部。
+    为让内容响应上下文，我们必须明确告知Typst：在表达式前标上`{context}`关键字，就能让Typst在计算时带着上下文信息了。不过上下文表达式也会相应变得不透明，上下文表达式之外的脚本无法直接访问上下文表达式的结果。这恰恰是因为结果与上下文相关——同一个上下文表达式，出现在文中不同地方，可能有多种不同结果，所以并不存在单一的正确结果。因此，依赖上下文信息的所有东西都应该包在上下文表达式中。
 
-    除了显式上下文表达式，上下文还在一些地方隐式建立：@reference:styling:show-rules[show规则]提供上下文#footnote[目前，所有show规则都提供样式上下文，但只有@reference:context:location-context[可定位]元素的显示规则提供位置上下文。]，例如大纲中的编号，也提供正确的上下文来解析计数器。
+    #note[
+      【译注】初学者只要记住上面最后一句就差不多了。实操起来，就是把依赖上下文的部分用 `{context {…}}` 套住，其中花括号可按需省略或者换成@reference:syntax:modes[标记模式]的`{[…]}`。
+    ]
+
+    除了明确标出的上下文表达式，有些掌握上下文信息的地方也会隐含提供上下文。具体而言，@reference:styling:show-rules[show规则]会提供上下文#footnote[目前所有show规则都提供@reference:context:style-context[样式上下文]，但只有@location:locatable[可定位]元素的show规则才提供@reference:context:location-context[位置上下文]。]，此外像目录中的编号之类的也会在解析计数器时提供正确的上下文。
   ],
 )
 
@@ -38,9 +42,13 @@
   en: [
     With set rules, we can adjust style properties for parts or the whole of our document. We cannot access these without a known context, as they may change throughout the course of the document. When context is available, we can retrieve them simply by accessing them as fields on the respective element function.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    使用set规则，我们可以调整部分或整个文档的样式属性。我们无法在没有已知上下文的情况下访问这些属性，因为它们可能会在整个文档过程中发生变化。当上下文可用时，我们可以简单地通过访问相应元素函数上的字段来检索它们。
+    set规则能给部分或整篇文档调整样式属性。这些属性可能在行文过程中变化，所以不掌握上下文就无法访问。取得上下文后，从相应元素函数的字段就能访问属性。
+
+    #note[
+      【译注】之后几例中的en、de、fr分别代表英语（English）、德语（Deutsch）、法语（français）；中文是zh，代表Zhōngwén。
+    ]
   ],
 )
 
@@ -53,9 +61,9 @@
   en: [
     As explained above, a context expression is reactive to the different environments it is placed into. In the example below, we create a single context expression, store it in the `value` variable and use it multiple times. Each use properly reacts to the current surroundings.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    如上所述，上下文表达式对它被放置的不同环境是反应性的。在下面的示例中，我们创建一个单一的上下文表达式，将其存储在`value`变量中，并多次使用它。每次使用都正确地响应当前环境。
+    前文已经解释，上下文表达式会响应所在环境。下例中，我们创建单个上下文表达式，将其存入`value`变量，再多次调用。每次调用都会正常响应调用处的环境。
   ],
 )
 
@@ -74,9 +82,13 @@
   en: [
     Crucially, upon creation, `value` becomes opaque @content[content] that we cannot peek into. It can only be resolved when placed somewhere because only then the context is known. The body of a context expression may be evaluated zero, one, or multiple times, depending on how many different places it is put into.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    至关重要的是，在创建时，`value`变成一个不透明的@content[内容]，我们无法窥视。它只能在放置在某个地方时才能解析，因为只有那时上下文才被知道。上下文表达式的内容可能被评估零次、一次或多次，这取决于它被放置了多少个不同的地方。
+    特别注意，`value`一旦创建，就变成不透明的@content[内容]了，无法再还原查看其值。使用它的唯一方法是把它放到文档中某处，因为到那时候才能确定上下文。上下文表达式的内容可能被计算零次、一次或任意多次，具体取决于它被放到了多少地方。
+
+    #note[
+      【译注】读者如有编程经验，可能会认为`{context}`类似async/await。注意上下文表达式的计算次数不定，所以它其实与异步编程并不相同。详细分析请参考 Laurenz Mädje（Typst创立者之一）2023年#link("https://laurmaedje.github.io/posts/types-and-context/#:~:text=%7D-,Async/await%3F,-I%20would%20like")[确立上下文机制的博文]（英语）。
+    ]
   ],
 )
 
@@ -87,11 +99,11 @@
 
     Some functions like @counter.get implicitly access the current location. In the example below, we want to retrieve the value of the heading counter. Since it changes throughout the document, we need to first enter a context expression. Then, we use `get` to retrieve the counter's current value. This function accesses the current location from the context to resolve the counter value. Counters have multiple levels and `get` returns an array with the resolved numbers. Thus, we get the following result:
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    我们已经看到上下文给了我们访问show规则值的权限。但它还可以做更多：它还让我们知道文档中_哪里_相对于其他元素，以及绝对在页面上。我们可以使用这些信息来创建非常灵活的不同文档部分之间的交互。这支持了像标题编号、目录或依赖于部分标题的页面标题等特性。
+    我们已经看到，上下文能让我们获取set规则设置的值；其实上下文的用处不限于此——它还让我们知道当前在文中的_位置_，包括相对其它元素的位置，以及在页面上的绝对位置。利用这些信息，能让文档各部分灵活交互。章节编号、目录、在页眉显示章节标题……这些功能都能用位置上下文实现。
 
-    一些函数，如@counter.get\隐式访问当前位置。在下面的示例中，我们想要检索标题计数器的值。由于它在整个文档中发生变化，我们需要首先进入一个上下文表达式。然后，我们使用 `get` 来检索计数器的当前值。该函数从上下文中访问当前位置来解析计数器值。计数器有多个级别，`get` 返回一个包含解析数字的数组。因此，我们得到以下结果：
+    @counter.get\等函数会隐含获取当前位置。下例中，我们想获取章节标题的编号。它在行文过程中一直变化，所以需先进入上下文表达式。接着用`get`获取当前编号，它会从上下文获取当前位置，然后算出计数器当前的值。编号可能有多级，所以`get`返回的编号是个数组。因此结果如下：
   ],
 )
 
@@ -117,13 +129,13 @@
     - We then use the more powerful  @counter.at with @here, which in combination is equivalent to `get`, and thus get `{(2,)}`.
     - Finally, we use `at` with a @label[label] to retrieve the value of the counter at a _different_ location in the document, in our case that of the introduction heading. This yields `{(1,)}`. Typst's context system gives us time travel abilities and lets us retrieve the values of any counters and states at _any_ location in the document.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    为了更大的灵活性，我们还可以使用@here\函数直接从上下文中提取当前@location[位置]。下面的示例演示了这一点：
+    也可以用@here\函数更灵活地直接从上下文提取当前@location[位置]，详见下例：
 
-    - 我们首先有`{counter(heading).get()}`，这与之前相同，解析为`{(2,)}`。
-    - 然后，我们使用更强大的@counter.at\与@here，它们结合在一起等同于`get`，因此得到`{(2,)}`。
-    - 最后，我们使用`at`与一个@label[标签]来检索文档中_不同_位置的计数器值，在我们的例子中是介绍标题的位置。这得到`{(1,)}`。Typst的上下文系统给了我们时间旅行能力，并让我们检索文档中_任何_位置的任何计数器和状态的值。
+    - 首先使用 `{counter(heading).get()}`。和之前一样，它会解析为`{(2,)}`。
+    - 然后换用更强大的 @counter.at，并结合使用@here。这整体等价于`get`，故结果仍为`{(2,)}`。
+    - 最后把`at`的参数换成一个@label[标签]，获取计数器在文档_别处_的值。此例中，计数器在Introduction标题处的值是`{(1,)}`。Typst的上下文系统支持时间旅行，各种计数器与状态在文中_任意地方_的值都能获取到。
   ],
 )
 
@@ -147,9 +159,9 @@
   en: [
     As mentioned before, we can also use context to get the physical position of elements on the pages. We do this with the @locate function, which works similarly to `counter.at`: It takes a location or other @selector[selector] that resolves to a unique element (could also be a label) and returns the position on the pages for that element.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    我们还可以使用上下文来获取元素在页面上的物理位置。我们使用@locate\函数来做到这一点，它类似于`counter.at`：它接受一个位置或其他@selector[选择器]，解析为一个唯一的元素（也可以是标签），并返回该元素在页面上的位置。
+    如前所述，上下文还能提供元素在页面上的物理位置。相应函数是@locate，其用法与`counter.at`类似：接收一个位置或者其它能唯一确定元素的@selector[选择器]（标签也算），返回该元素在页面上的位置。
   ],
 )
 
@@ -169,20 +181,20 @@ Background is at: \
   en: [
     There are other functions that make use of the location context, most prominently @query. Take a look at the @reference:introspection[introspection] category for more details on those.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    还有其他函数利用位置上下文，最突出的是@query。查看@reference:introspection[内省]类别以获取更多详细信息。
+    还有其它函数能利用位置上下文，主要是@query。详情请参考@reference:introspection[内省]类别。
   ],
 )
 
-= #babel(en: [Nested contexts], zh-status: "need proofread", zh: [嵌套上下文]) <nested-contexts>
+= #babel(en: [Nested contexts], zh-status: "proofread", zh: [上下文嵌套]) <nested-contexts>
 #babel(
   en: [
     Context is also accessible from within function calls nested in context blocks. In the example below, `foo` itself becomes a contextual function, just like @length.to-absolute[`to-absolute`] is.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    上下文也可以从嵌套在上下文块中的函数调用中访问。在下面的示例中，`foo`本身成为上下文函数，就像@length.to-absolute[`to-absolute`]一样。
+    上下文块内调用的函数也会拿到上下文。下例中，@length.to-absolute[`to-absolute`]是上下文相关函数，所以`foo`函数也与上下文相关了。
   ],
 )
 
@@ -197,9 +209,9 @@ Background is at: \
   en: [
     Context blocks can be nested. Contextual code will then always access the innermost context. The example below demonstrates this: The first `text.lang` will access the outer context block's styles and as such, it will *not* see the effect of `{set text(lang: "fr")}`. The nested context block around the second `text.lang`, however, starts after the set rule and will thus show its effect.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    上下文块可以嵌套。上下文代码将始终访问最内层的上下文。下面的示例演示了这一点：第一个`text.lang`将访问外部上下文块的样式，因此它*不会*看到`{set text(lang: "fr")}`的效果。然而，第二个`text.lang`周围的嵌套上下文块在show规则之后开始，因此将显示其效果。
+    上下文块可以嵌套，上下文相关的脚本会拿到最内层上下文。下例展示了具体情况：第一处`text.lang`只拿到了外层上下文块的样式，所以*看不到* `{set text(lang: "fr")}` 的效果；而第二处`text.lang`又嵌套了一层上下文块，这个上下文块起始于set规则之后，所以能看到set规则的效果。
   ],
 )
 
@@ -216,9 +228,9 @@ Background is at: \
   en: [
     You might wonder why Typst ignores the French set rule when computing the first `text.lang` in the example above. The reason is that, in the general case, Typst cannot know all the styles that will apply as set rules can be applied to content after it has been constructed. Below, `text.lang` is already computed when the template function is applied. As such, it cannot possibly be aware of the language change to French in the template.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    您可能想知道为什么Typst在计算上面的第一个`text.lang`时忽略了法语show规则。原因是，在一般情况下，Typst无法知道所有将作为show规则应用的内容。下面，当模板函数被应用时，`text.lang`已经计算出来了。因此，它不可能知道模板中的法语变化。
+    您可能奇怪Typst计算上例第一处`text.lang`时为何忽略那条法语set规则。这是因为，在一般情况下，set规则可能在一段内容完成构建后才应用于这段内容，于是Typst无法预判会生效的全部样式。下面举了一例，其中`text.lang`在传给模板函数前就已经计算出来了，所以它没办法预知模板函数会把语言改成法语。
   ],
 )
 
@@ -242,11 +254,11 @@ Background is at: \
 
     The same also holds true for the location context. Below, the first `{c.display()}` call will access the outer context block and will thus not see the effect of `{c.update(2)}` while the second `{c.display()}` accesses the inner context and will thus see it.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    第二个`text.lang`确实对语言变化有反应，因为它的周围上下文块的评估被推迟到样式已知时。这说明了选择正确的插入点以获得精确的正确样式的上下文的重要性。
+    第二处`text.lang`则_确实_会响应语言变化，因为它这层上下文块会等到相应样式确定了再计算。由此可知，在正确的地方取得上下文十分重要，只有这样才能拿到正确的样式。
 
-    位置上下文也是如此。下面，第一个`{c.display()}`调用将访问外部上下文块，因此不会看到`{c.update(2)}`的效果，而第二个`{c.display()}`访问内部上下文，因此会看到它。
+    位置上下文同样如此。下例第一处 `{c.display()}` 会拿到外层上下文块，所以看不到 `{c.update(2)}` 的效果；而第二处 `{c.display()}` 拿到了内层上下文，所以能看到效果。
   ],
 )
 
@@ -260,17 +272,22 @@ Background is at: \
 ]
 ```
 
-= #babel(en: [Compiler iterations], zh-status: "need proofread", zh: [编译器迭代]) <compiler-iterations>
+= #babel(
+  en: [Compiler iterations],
+  zh-status: "proofread",
+  zh: short-or-long[迭代编译][编译迭代次数],
+) <compiler-iterations>
 #babel(
   en: [
     To resolve contextual interactions, the Typst compiler processes your document multiple times. For instance, to resolve a `locate` call, Typst first provides a placeholder position, layouts your document and then recompiles with the known position from the finished layout. The same approach is taken to resolve counters, states, and queries. In certain cases, Typst may even need more than two iterations to resolve everything. While that's sometimes a necessity, it may also be a sign of misuse of contextual functions (e.g. of @state:caution[state]). If Typst cannot resolve everything within five attempts, it will stop and output the warning "document did not converge within five attempts."
 
     A very careful reader might have noticed that not all of the functions presented above actually make use of the current location. While `{counter(heading).get()}` definitely depends on it, `{counter(heading).at(<intro>)}`, for instance, does not. However, it still requires context. While its value is always the same _within_ one compilation iteration, it may change over the course of multiple compiler iterations. If one could call it directly at the top level of a module, the whole module and its exports could change over the course of multiple compiler iterations, which would not be desirable.
   ],
-  zh-status: "need proofread",
+  zh-status: "proofread",
   zh: [
-    为了解析上下文交互，Typst编译器多次处理您的文档。例如，为了解析`locate`调用，Typst首先提供一个占位符位置，布局您的文档，然后重新编译已知位置的布局。同样的方法用于解析计数器、状态和查询。在某些情况下，Typst甚至可能需要超过两次迭代来解析所有内容。虽然有时这是必要的，但它也可能是上下文函数使用不当的迹象（例如，@state:caution[状态]）。如果Typst无法在五次尝试内解析所有内容，它将停止并输出警告“布局在五次尝试内未收敛”。
+    为解析上下文交互，Typst编译器会多次处理文档。例如为解析一处`locate`调用，Typst会先填个占位位置，排版文档，然后再带着排版结果中确定了的位置重新编译。计数器、状态、query等也会如此解析。某些情况下，Typst甚至可能要迭代不止两次才能解析全部东西。尽管有时确需那么多次，但这往往是因为误用了上下文相关函数（例如@state:caution[误用状态]）。如果Typst试了五次仍未完成解析，会放弃并警告 document did not converge within five attempts。
 
-    一个非常仔细的读者可能已经注意到，上面提到的所有函数实际上并没有充分利用当前位置。虽然`{counter(heading).get()}`肯定依赖于它，但`{counter(heading).at(<intro>)}`则不然。然而，它仍然需要上下文。虽然它的值在_一次_编译迭代中总是相同的，但它可能会在多次编译迭代过程中发生变化。如果它可以直接在模块的顶层调用，整个模块及其导出可能会在多次编译迭代过程中发生变化，这并不是我们想要的。
+    非常细心的读者可能会注意到，上面有些函数并未真正用到当前位置。`{counter(heading).get()}` 确实用到了，而 `{counter(heading).at(<intro>)}` 等其实没用到。不过这种情况仍需取得上下文，因为其值尽管在单次编译迭代内保持不变，但_跨越_多次编译迭代可能就变了。假如允许在某模块顶层直接这样调用，那么模块本身及其导出就可能在各次编译迭代中变化，并不可取。
+    // 翻译时把`_within_`变通到`_跨越_`了。
   ],
 )

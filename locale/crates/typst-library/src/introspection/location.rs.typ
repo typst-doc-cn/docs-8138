@@ -14,7 +14,7 @@
         ],
       )
 
-      = #babel(en: short-or-long[Locatable][Locatable elements]) <locatable>
+      = #babel(en: short-or-long[Locatable][Locatable elements], zh-status: "proofread", zh: [可定位元素]) <locatable>
       #babel(
         en: [
           Elements that are automatically assigned a location are called _locatable_

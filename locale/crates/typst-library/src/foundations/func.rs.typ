@@ -20,7 +20,7 @@
         ],
       )
 
-      = #babel(en: [Example]) <example>
+      = #babel(en: [Example], zh-status: "proofread", zh: [示例]) <example>
       ```example
       // Call a function.
       #list([A], [B])
@@ -45,7 +45,7 @@
         ],
       )
 
-      = #babel(en: [Element functions]) <element-functions>
+      = #babel(en: [Element functions], zh-status: "proofread", zh: [元素函数]) <element-functions>
       #babel(
         en: [
           Some functions are associated with _elements_ like @heading[headings] or
@@ -124,7 +124,7 @@
         ],
       )
 
-      = #babel(en: short-or-long[Unnamed][Unnamed functions]) <unnamed>
+      = #babel(en: short-or-long[Unnamed][Unnamed functions], zh-status: "proofread", zh: [无名函数]) <unnamed>
       #babel(
         en: [
           You can also create an unnamed function without creating a binding by

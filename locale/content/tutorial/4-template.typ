@@ -712,7 +712,7 @@ It's going great so far!
     那还等什么？快#link("https://typst.app")[注册]在线应用并写些有趣的东西吧！
 
     #note[
-      Typst官方渠道只能用英语反馈。如想用中文交流，可加入#link("https://typst-doc-cn.github.io/guide/#用户社区")[中文社区QQ群]。
+      【译注】Typst官方渠道只能用英语反馈。如想用中文交流，可加入#link("https://typst-doc-cn.github.io/guide/#用户社区")[中文社区QQ群]。
     ]
   ],
 )

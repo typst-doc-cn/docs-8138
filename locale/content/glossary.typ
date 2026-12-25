@@ -61,8 +61,8 @@
 
   gap,
 
-  [context (block)],
-  [上下文 / 上下文块],
+  [context (block, expression)],
+  [上下文 / 上下文块 / 上下文表达式],
   [详见@reference:context],
 
   [context keyword],
@@ -85,7 +85,7 @@
 
   [code block],
   [脚本块],
-  [出现于@tutorial:formatting:show-rules，应与raw block区分],
+  [出现于@tutorial:formatting:show-rules\与@reference:scripting:blocks，应与raw block区分],
 
   [math (mode)],
   [数学公式 / 数学模式],
@@ -104,6 +104,12 @@
   [block-level math],
   [独行公式#footnote[避免将block-level译作「块级」。尽管「块级」一词本身无歧义，但它容易让人误以为「内容块」之类的都算block-level。]],
   [可灵活翻译成「独占整行#footnote[注意不能译作「独占一行」。]」等],
+
+  gap,
+
+  [join],
+  [串接 / 串接合并],
+  [出现于@reference:scripting:blocks、@array.join\等],
 
   gap,
 
@@ -243,6 +249,40 @@
   [backslash],
   [反斜杠#footnote[斜「线」与反斜「杠」特意没统一。Typst文档中，斜线通常与分数线对应，用「线」更合适；而反斜杠一般只是指那个字符，用「杠」更合适。况且北大CCL语料库也显示「斜线」比「斜杠」常用，但「反斜杠」比「反斜线」常用。另外，GB/T 15834—2011 将斜线称作「分隔号」。]],
   `\`,
+
+  [tilde],
+  [波浪号],
+  [`~`与 $tilde(circle.dotted)$],
+
+  [non-breaking/no-break space],
+  [无间断空格#footnote[参考 GB/T 13000—2025 的 §17.2 间隔字符。主流说法还有「不换行空格」，但普通空格只是提供断行机会，也不一定换行。]],
+  [U+00A0],
+
+  [hash],
+  [井号],
+  `#`,
+
+  gap,
+
+  [codepoint / code point],
+  [码位#footnote[参考 GB/T 13000—2025 的 §7.3 码位类型。]],
+  [出现于@str.codepoints\等],
+
+  [grapheme],
+  [字素#footnote[参考 GB/T 13000—2025 的 §21.7 组合用字素连接符。]],
+  [],
+
+  [grapheme cluster],
+  [字素簇],
+  [出现于@str.clusters\等],
+
+  [combining character],
+  [组合用字符#footnote[参考 GB/T 13000—2025 的 §21 组合用字符。]],
+  [出现于@str.normalize],
+
+  [Unicode Standard Annex],
+  [Unicode规范附录#footnote[参考 GB/T 13000—2025 的 §22 规范化形式。]],
+  [出现于@reference:syntax:identifiers；参考#link("https://unicode.org/reports/about-reports.html#Types")[Unicode技术报告分类]],
 
   gap,
 
