@@ -2,7 +2,11 @@
 #import "/components/index.typ": docs-category, scope, short-or-long
 
 #show: docs-category.with(
-  title: "Formats",
+  title: babel(
+    en: "Formats",
+    zh-status: "proofread",
+    zh: "导出格式",
+  ),
   description: "Documentation for Typst's export formats.",
   category: "format",
   scope: scope(std, "format"),

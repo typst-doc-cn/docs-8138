@@ -2,11 +2,29 @@
 #import "/components/index.typ": docs-category
 
 #show: docs-category.with(
-  title: "Text",
-  description: "Documentation for text styling functionality.",
+  title: babel(
+    en: "Text",
+    zh-status: "proofread",
+    zh: "文本",
+  ),
+  description: babel(
+    en: "Documentation for text styling functionality.",
+    zh-status: "proofread",
+    zh: "文本样式功能的文档。",
+  ),
   category: "text",
 )
 
-Text styling.
+#babel(
+  en: [
+    Text styling.
 
-The @text[text function] is of particular interest.
+    The @text[text function] is of particular interest.
+  ],
+  zh-status: "proofread",
+  zh: [
+    文本样式。
+
+    建议重点关注@text[text函数]。
+  ],
+)

@@ -2,8 +2,16 @@
 #import "/components/index.typ": docs-category, scope
 
 #show: docs-category.with(
-  title: "Foundations",
-  description: "Documentation for foundational definitions that make up the bedrock of Typst.",
+  title: babel(
+    en: "Foundations",
+    zh-status: "proofread",
+    zh: "基础",
+  ),
+  description: babel(
+    en: "Documentation for foundational definitions that make up the bedrock of Typst.",
+    zh-status: "proofread",
+    zh: "基础定义的文档，这些定义是Typst的基石。",
+  ),
   category: "foundations",
   scope-additions: (
     "none": type(none),
@@ -13,15 +21,27 @@
     (
       name: "calc",
       def-target: calc,
-      title: "Calculation",
+      title: babel(
+        en: "Calculation",
+        zh-status: "proofread",
+        zh: "计算calc",
+      ),
       scope: scope(std, "calc"),
       definitions: dictionary(calc),
       description: "Documentation for the `calc` module, which contains definitions for mathematical computation.",
-      docs: [
-        Module for calculations and processing of numeric values.
+      docs: babel(
+        en: [
+          Module for calculations and processing of numeric values.
 
-        These definitions are part of the `calc` module and not imported by default.
-      ],
+          These definitions are part of the `calc` module and not imported by default.
+        ],
+        zh-status: "proofread",
+        zh: [
+          计算和处理各种数值的模块。
+
+          这些定义是`calc`模块的一部分，不会默认导入。
+        ],
+      ),
     ),
     (
       name: "std",
@@ -64,17 +84,33 @@
     (
       name: "sys",
       def-target: sys,
-      title: "System",
+      title: babel(en: "System", zh-status: "proofread", zh: "系统sys"),
       scope: scope(std, "sys"),
       definitions: dictionary(sys),
       description: "Documentation for the `sys` module for system interactions.",
-      docs: [
-        Module for system interactions.
-      ],
+      docs: babel(
+        en: [
+          Module for system interactions.
+        ],
+        zh-status: "proofread",
+        zh: [
+          系统交互模块。
+        ],
+      ),
     ),
   ),
 )
 
-Foundational types and functions.
+#babel(
+  en: [
+    Foundational types and functions.
 
-Here, you'll find documentation for basic data types like @int[integers] and @str[strings] as well as details about core computational functions.
+    Here, you'll find documentation for basic data types like @int[integers] and @str[strings] as well as details about core computational functions.
+  ],
+  zh-status: "proofread",
+  zh: [
+    基础类型和函数。
+
+    这里会介绍@int[整数]、@str[字符串]等基础数据类型，以及核心的计算函数。
+  ],
+)

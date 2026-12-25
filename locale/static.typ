@@ -2789,6 +2789,10 @@
       en: [
         The currently active Typst compiler version.
       ],
+      zh-status: "proofread",
+      zh: [
+        当前所用Typst编译器的版本。
+      ],
     )
 
     ```example

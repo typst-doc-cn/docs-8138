@@ -287,8 +287,16 @@
 }
 
 #docs-category(
-  title: "Symbols",
-  description: "Predefined symbols in Typst.",
+  title: babel(
+    en: "Symbols",
+    zh-status: "proofread",
+    zh: "符号",
+  ),
+  description: babel(
+    en: "Predefined symbols in Typst.",
+    zh-status: "proofread",
+    zh: "Typst内置的符号。",
+  ),
   category: "symbols",
 )[
   The @sym and @emoji modules give names to symbols and emoji to make them easy to insert with a normal keyboard. Alternatively, you can also always directly enter Unicode symbols into your text and formulas. In addition to the symbols listed below, math mode defines `dif` and `Dif`. These are not normal symbol values because they also affect spacing and font style.
@@ -332,28 +340,64 @@
 #show: paged-heading-offset.with(1)
 
 #symbols-section(
-  title: "General Symbols",
+  title: babel(
+    en: "General Symbols",
+    zh-status: "proofread",
+    zh: "一般符号sym",
+  ),
   route: "/reference/symbols/sym",
   def-target: <sym>,
-  description: "Documentation for the `sym` module, which gives names to symbols.",
+  description: babel(
+    en: "Documentation for the `sym` module, which gives names to symbols.",
+    zh-status: "proofread",
+    zh: "关于`sym`模块的文档，该模块定义各种一般符号的名称。",
+  ),
   mod: sym,
-)[
-  Named general symbols.
+  babel(
+    en: [
+      Named general symbols.
 
-  For example, `[#sym.arrow]` produces the → symbol. Within @math[math], these symbols can be used without the `[#sym.]` prefix.
+      For example, `[#sym.arrow]` produces the → symbol. Within @math[math], these symbols can be used without the `[#sym.]` prefix.
 
-  The `d` in an integral's `dx` can be written as `[$dif x$]`. Outside math formulas, `dif` can be accessed as `math.dif`.
-]
+      The `d` in an integral's `dx` can be written as `[$dif x$]`. Outside math formulas, `dif` can be accessed as `math.dif`.
+    ],
+    zh-status: "proofread",
+    zh: [
+      定义了名称的一般符号。
+
+      例如`[#sym.arrow]`表示 → 符号。在@math[数学公式]中，使用这些符号不用加`#sym.`前缀。
+
+      积分中`dx`的`d`可以写为 `[$dif x$]`。在数学公式外，`dif`可以通过`math.dif`调用。
+    ],
+  ),
+)
 
 #symbols-section(
-  title: "Emoji",
+  title: babel(
+    en: "Emoji",
+    zh-status: "proofread",
+    zh: "表情符号emoji",
+  ),
   route: "/reference/symbols/emoji",
   def-target: <emoji>,
-  description: "Documentation for the `emoji` module, which gives names to emoji.",
+  description: babel(
+    en: "Documentation for the `emoji` module, which gives names to emoji.",
+    zh-status: "proofread",
+    zh: "关于`emoji`模块的文档，该模块定义各种表情符号的名称。",
+  ),
   mod: emoji,
   emoji: true,
-)[
-  Named emojis.
+  babel(
+    en: [
+      Named emojis.
 
-  For example, `[#emoji.face]` produces the 😀 emoji. If you frequently use certain emojis, you can also import them from the `emoji` module (`[#import emoji: face]`) to use them without the `emoji.` prefix.
-]
+      For example, `[#emoji.face]` produces the 😀 emoji. If you frequently use certain emojis, you can also import them from the `emoji` module (`[#import emoji: face]`) to use them without the `emoji.` prefix.
+    ],
+    zh-status: "proofread",
+    zh: [
+      定义了名称的表情符号emoji。
+
+      例如`[#emoji.face]`表示 😀 这个表情。如果某些表情很常用，可以先从`emoji`模块导入（`[#import emoji: face]`）再使用，这样就不用每次前缀`emoji.`了。
+    ],
+  ),
+)

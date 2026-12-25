@@ -62,7 +62,7 @@
         [`hat`],
         [`^`],
 
-        [Tilde],
+        babel(en: [Tilde], zh-status: "proofread", zh: [波浪号]),
         [`tilde`],
         [`~`],
 

@@ -1,4 +1,4 @@
-#import "/i18n-scope.typ": babel
+#import "/i18n-scope.typ": babel, note
 #import "/components/index.typ": docs-category, scope
 
 #let math-definitions = dictionary(math)
@@ -7,22 +7,44 @@
 }
 
 #show: docs-category.with(
-  title: "Math",
-  description: "Documentation for math mode and the `math` module, which together enable high-quality math typesetting.",
+  title: babel(
+    en: "Math",
+    zh-status: "proofread",
+    zh: "数学",
+  ),
+  description: babel(
+    en: "Documentation for math mode and the `math` module, which together enable high-quality math typesetting.",
+    zh-status: "proofread",
+    zh: "数学模式与`math`模块的文档，二者共同实现高质量数学排版。",
+  ),
   category: "math",
   scope: scope(std, "math"),
   groups: (
     (
       name: "variants",
-      title: "Variants",
+      title: babel(
+        en: "Variants",
+        zh-status: "proofread",
+        zh: "变体",
+      ),
       definitions: math-items("serif", "sans", "frak", "mono", "bb", "cal", "scr"),
       description: "Documentation for functions which allow switching to alternative math typefaces.",
       docs: [
-        Alternate typefaces within formulas.
+        #babel(
+          en: [
+            Alternate typefaces within formulas.
 
-        These functions are distinct from the @text function because math fonts contain multiple variants of each letter.
+            These functions are distinct from the @text function because math fonts contain multiple variants of each letter.
 
-        These functions can be composed with @math:styles[math style functions]. The following shows all possible variants and styles for the default math font.
+            These functions can be composed with @math:styles[math style functions]. The following shows all possible variants and styles for the default math font.
+          ],
+          zh-status: "need update",
+          zh: [
+            在公式中切换一个字体的各种变体。
+
+            这些函数与@text\函数不同，因为一个数学字体会给每个字母提供多种变体。
+          ],
+        )
 
         ```preview
         #set page(height: auto, width: auto, margin: 1em)
@@ -69,15 +91,32 @@
     ),
     (
       name: "styles",
-      title: "Styles",
+      title: babel(
+        en: "Styles",
+        zh-status: "proofread",
+        zh: "样式",
+      ),
       definitions: math-items("upright", "italic", "bold"),
       description: "Documentation for functions which allow switching to alternative math letterforms.",
       docs: [
-        Alternate letterforms within formulas.
+        #babel(
+          en: [
+            Alternate letterforms within formulas.
 
-        These functions are distinct from the @text function because math fonts contain multiple styles of each letter.
+            These functions are distinct from the @text function because math fonts contain multiple styles of each letter.
 
-        As shown below, the @math.bold[`bold`] function can be used together with @math.italic[`italic`] or @math.upright[`upright`]. You may also use @math:variants[math variant functions] for alternative typefaces.
+            As shown below, the @math.bold[`bold`] function can be used together with @math.italic[`italic`] or @math.upright[`upright`]. You may also use @math:variants[math variant functions] for alternative typefaces.
+          ],
+          zh-status: "need update",
+          zh: [
+            // variants 和 styles 两页的函数都是切换 Unicode 码位，而 Typst 0.15.0 的更新日志还把 variants 页的`cal`称作 letterform。
+            // 因此这里的 letterform 就变通翻译了。
+            // 另可参考 justfont 口袋书：https://learn.justfont.com/pocketbook/basic-terminology/letterform
+            在公式中切换一个字体的各种粗细与正斜样式。
+
+            这些函数与@text\函数不同，因为一个数学字体会给每个字母提供多种样式。
+          ],
+        )
 
         ```preview
         #set page(height: auto, width: auto)
@@ -101,18 +140,34 @@
     ),
     (
       name: "sizes",
-      title: "Sizes",
+      title: babel(
+        en: "Sizes",
+        zh-status: "proofread",
+        zh: "字号",
+      ),
       definitions: math-items("display", "inline", "script", "sscript"),
       description: "Documentation for functions which allow switching to alternative math text sizes.",
-      docs: [
-        Forced size styles for expressions within formulas.
+      docs: babel(
+        en: [
+          Forced size styles for expressions within formulas.
 
-        These functions allow manual configuration of the size of equation elements to make them look as in a display/inline equation or as if used in a root or sub/superscripts.
-      ],
+          These functions allow manual configuration of the size of equation elements to make them look as in a display/inline equation or as if used in a root or sub/superscripts.
+        ],
+        zh-status: "proofread",
+        zh: [
+          在公式中指定一段表达式的字号样式。
+
+          用这些函数能手动控制公式元素的字号，例如强制按照独行公式或行内公式排版，或者强制采用给根指数与上下标设计的字形。
+        ],
+      ),
     ),
     (
       name: "underover",
-      title: "Under/Over",
+      title: babel(
+        en: "Under/Over",
+        zh-status: "proofread",
+        zh: "上下括注under/over",
+      ),
       definitions: math-items(
         "underline",
         "overline",
@@ -126,23 +181,46 @@
         "overshell",
       ),
       description: "Documentation for functions that add delimiters above or below parts of an equation.",
-      docs: [
-        Delimiters above or below parts of an equation.
+      docs: babel(
+        en: [
+          Delimiters above or below parts of an equation.
 
-        The braces and brackets further allow you to add an optional annotation below or above themselves.
+          The braces and brackets further allow you to add an optional annotation below or above themselves.
 
-        These functions are intended specifically for adding delimiters. If you want to place two arbitrary parts of an equation over or under one another, without delimiters, use the @math.attach[`attach`] function instead.
-      ],
+          These functions are intended specifically for adding delimiters. If you want to place two arbitrary parts of an equation over or under one another, without delimiters, use the @math.attach[`attach`] function instead.
+        ],
+        zh-status: "proofread",
+        zh: [
+          // lshort中文版译作「括号」，而这里特别译作「括注」。LaTeX的`\underbrace`就只是括号，用角标才能加注；而Typst的`underbrace()`是连括带注。
+          标在公式中一段内容上方或下方的括号或横线。
+
+          对于括号，还能在括号外加上可选的附注。
+
+          注意这些函数都是连括带注。如果只想上下叠放公式中的两段内容，而不想括起来，那么请换用@math.attach[`attach`]函数。
+        ],
+      ),
     ),
     (
       name: "roots",
-      title: "Roots",
+      title: babel(
+        en: "Roots",
+        zh-status: "proofread",
+        zh: "根式",
+      ),
       definitions: math-items("root", "sqrt"),
       description: "Documentation for functions that typeset mathematical roots.",
       docs: [
-        Square and non-square roots.
+        #babel(
+          en: [
+            Square and non-square roots.
+          ],
+          zh-status: "proofread",
+          zh: [
+            平方根及任意次方根。
+          ],
+        )
 
-        = Example <example>
+        = #babel(en: [Example], zh-status: "proofread", zh: [示例]) <example>
         ```example
         $ sqrt(3 - 2 sqrt(2)) = sqrt(2) - 1 $
         $ root(3, x) $
@@ -151,38 +229,82 @@
     ),
     (
       name: "attach",
-      title: "Attach",
+      title: babel(
+        en: "Attach",
+        zh-status: "proofread",
+        zh: "角标attach",
+      ),
       definitions: math-items("attach", "scripts", "limits"),
       description: "Documentation for functions that allows to precisely attach sub-, superscripts, and limits to parts of an equation.",
       docs: [
-        Subscript, superscripts, and limits.
+        #babel(
+          en: [
+            Subscript, superscripts, and limits.
 
-        Attachments can be displayed either as sub/superscripts, or limits. Typst automatically decides which is more suitable depending on the base, but you can also control this manually with the `scripts` and `limits` functions.
+            Attachments can be displayed either as sub/superscripts, or limits. Typst automatically decides which is more suitable depending on the base, but you can also control this manually with the `scripts` and `limits` functions.
 
-        If you want the base to stretch to fit long top and bottom attachments (for example, an arrow with text above it), use the @math.stretch[`stretch`] function.
+            If you want the base to stretch to fit long top and bottom attachments (for example, an arrow with text above it), use the @math.stretch[`stretch`] function.
+          ],
+          zh-status: "proofread",
+          zh: [
+            上下标与极限。
 
-        = Example <example>
+            角标有两种形式，既可像常见上下标（sub/superscript）那样写在基干内容的右上方或右下方，又可像极限式（$lim$）的极限过程那样写在基干内容的正下方或正上方。Typst会根据基干内容自动选择更合适的形式，但您也可用`scripts`和`limits`函数手动控制。
+
+            如需让基干内容随着正上方与正下方的角标自然拉长（例如箭头上方标一串字），请结合使用@math.stretch[`stretch`]函数。
+          ],
+        )
+
+        = #babel(en: [Example], zh-status: "proofread", zh: [示例]) <example>
         ```example
         $ sum_(i=0)^n a_i = 2^(1+i) $
         ```
 
-        = Syntax <syntax>
-        This function also has dedicated syntax for attachments after the base: Use the underscore (`_`) to indicate a subscript i.e. bottom attachment and the hat (`^`) to indicate a superscript i.e. top attachment.
+        = #babel(en: [Syntax], zh-status: "proofread", zh: [语法]) <syntax>
+        #babel(
+          en: [
+            This function also has dedicated syntax for attachments after the base: Use the underscore (`_`) to indicate a subscript i.e. bottom attachment and the hat (`^`) to indicate a superscript i.e. top attachment.
+          ],
+          zh-status: "proofread",
+          zh: [
+            对于写在基干内容后的角标，此函数还有专用语法：脱字符（`^`）表示上标，即后文的`t`参数；下划线（`_`）表示下标，即后文的`b`参数。
+
+            #note[
+              【译注】头戴小尖帽，脚穿平底鞋。
+            ]
+          ],
+        )
       ],
     ),
     (
       name: "lr",
-      title: "Left/Right",
+      title: babel(
+        en: "Left/Right",
+        zh-status: "proofread",
+        zh: "左右成对lr",
+      ),
       definitions: math-items("lr", "mid", "abs", "norm", "floor", "ceil", "round"),
       description: "Documentation for functions that enable typesetting of matched, potentially scaled, delimiters.",
       docs: [
-        Delimiter matching.
+        #babel(
+          en: [
+            Delimiter matching.
 
-        The `lr` function allows you to match two delimiters and scale them with the content they contain. While this also happens automatically for delimiters that match syntactically, `lr` allows you to match two arbitrary delimiters and control their size exactly. Apart from the `lr` function, Typst provides a few more functions that create delimiter pairings for absolute, ceiled, and floored values as well as norms.
+            The `lr` function allows you to match two delimiters and scale them with the content they contain. While this also happens automatically for delimiters that match syntactically, `lr` allows you to match two arbitrary delimiters and control their size exactly. Apart from the `lr` function, Typst provides a few more functions that create delimiter pairings for absolute, ceiled, and floored values as well as norms.
 
-        To prevent a delimiter from being matched by Typst, and thus auto-scaled, escape it with a backslash. To instead disable auto-scaling completely, use `{set math.lr(size: 1em)}`.
+            To prevent a delimiter from being matched by Typst, and thus auto-scaled, escape it with a backslash. To instead disable auto-scaling completely, use `{set math.lr(size: 1em)}`.
+          ],
+          zh-status: "proofread",
+          zh: [
+            匹配左右括号。
 
-        = Example <example>
+            用`lr`函数匹配两个括号后，括号会随括住的内容自然缩放。语法上成对的括号自动就有这种效果，不过用`lr`函数能把任意两个一般的定界符匹配起来，还能精确控制尺寸。除了`lr`函数，Typst还给几种固定的成对用法提供了专门函数，包括绝对值abs、向上取整ceil、向下取整floor、范数norm等。
+
+            如需避免某个括号被Typst匹配而自动缩放，可用反斜杠将其转义。如需全篇禁用自动缩放，请设置 `{set math.lr(size: 1em)}`。
+          ],
+        )
+
+        = #babel(en: [Example], zh-status: "proofread", zh: [示例]) <example>
         ```example
         $ [a, b/2] $
         $ lr(]sum_(x=1)^n], size: #50%) x $

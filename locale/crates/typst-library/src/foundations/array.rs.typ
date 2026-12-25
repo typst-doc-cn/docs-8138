@@ -626,6 +626,10 @@
       en: [
         Combine all items in the array into one.
       ],
+      zh-status: "proofread",
+      zh: [
+        将数组各项串接合并成一项。
+      ],
     ),
   ),
   "Array::join::separator": (
