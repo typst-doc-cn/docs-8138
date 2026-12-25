@@ -191,15 +191,25 @@ pub fn babelize(markup: &str) -> Result<String, BabelizeError> {
                     )));
                 };
 
+                // Determine if the arm is localizable.
+                let localizable = if arm.kind() == SyntaxKind::LetBinding {
+                    // A let binding may be referenced by future paragraphs. It cannot be wrap with `babel`.
+                    // Therefore, we do not consider it as localizable.
+                    false
+                } else if children
+                    .peek()
+                    .is_none_or(|s| s.kind() == SyntaxKind::Parbreak)
+                {
+                    // An `arm` that occupies dedicated lines (e.g., `docs-table`) is unlikely to be localizable.
+                    // The only exception is `#info[…]`, which is localizable.
+                    arm.kind() == SyntaxKind::FuncCall && arm.full_text().starts_with("info[")
+                } else {
+                    true
+                };
+
                 // If not localizable, dump it as-is.
                 // Otherwise, treat as regular paragraphs.
-                if children
-                    .peek()
-                    // An `arm` that occupies dedicated lines (e.g., `docs-table`) is unlikely to be localizable.
-                    .is_none_or(|s| s.kind() == SyntaxKind::Parbreak)
-                    // `#info[…]` is localizable.
-                    && !(arm.kind() == SyntaxKind::FuncCall && arm.full_text().starts_with("info["))
-                {
+                if !localizable {
                     seen_complex = true;
                     dump_pars(&mut output, &mut pars)?;
                     write!(output, "{}{}", child.full_text(), arm.full_text())?;
@@ -417,6 +427,38 @@ An integer: a positive whole number, a negative whole number, or zero.
 Typst stores signed integers with the #wiki("Two%27s_complement")[two's
 complement] representation in 64 bits.
   ],
+)
+]
+"#,
+        );
+        assert_babelize(
+            r#"
+PDF readers:
+- Apple Quartz (Preview, Safari; macOS Golden Gate 27.2.1)
+
+#let yes = text(font: "Twitter Color Emoji", emoji.checkmark)
+#let partial = text(font: "Twitter Color Emoji", emoji.warning)
+#let no = text(font: "Twitter Color Emoji", emoji.crossmark)
+
+#docs-table(
+  table.header[][Acrobat][Pdfium][PDF.js][Foxit][Poppler][Apple][HTML],
+)
+"#,
+            r#"
+[
+#babel(
+  en: [
+PDF readers:
+- Apple Quartz (Preview, Safari; macOS Golden Gate 27.2.1)
+  ],
+)
+
+#let yes = text(font: "Twitter Color Emoji", emoji.checkmark)
+#let partial = text(font: "Twitter Color Emoji", emoji.warning)
+#let no = text(font: "Twitter Color Emoji", emoji.crossmark)
+
+#docs-table(
+  table.header[][Acrobat][Pdfium][PDF.js][Foxit][Poppler][Apple][HTML],
 )
 ]
 "#,
